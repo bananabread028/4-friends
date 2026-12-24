@@ -56,10 +56,6 @@ button:focus-visible {outline:2px solid var(--gold);outline-offset:4px}
   from {opacity:0;transform:scale(.97) translateY(12px)}
   to {opacity:1;transform:scale(1) translateY(0)}
 }
-@keyframes scan {
-  from {transform:translateY(-100%)}
-  to {transform:translateY(400%)}
-}
 
 #effects {
   position:fixed;
@@ -104,6 +100,7 @@ button:focus-visible {outline:2px solid var(--gold);outline-offset:4px}
   letter-spacing:1px;
 }
 .brand span {color:var(--gold)}
+
 .sound-button,.back-button {
   background:#ffffff09;
   color:var(--cream);
@@ -155,7 +152,7 @@ button:focus-visible {outline:2px solid var(--gold);outline-offset:4px}
   animation:appear 1s .3s both;
 }
 
-/* HAND-DRAWN TREE */
+/* TREE */
 
 .tree-scene {
   width:min(100%,510px);
@@ -191,10 +188,7 @@ button:focus-visible {outline:2px solid var(--gold);outline-offset:4px}
 .ornament.gold {fill:#d5b66f}
 .ornament.green {fill:#456b50}
 .ornament.light {fill:#e8dfcd}
-.tree-light {
-  animation:lightGlow 2s infinite;
-}
-.tree-light:nth-of-type(2n) {animation-delay:.8s}
+.tree-light {animation:lightGlow 2s infinite}
 .tree-star {
   fill:#e4c77f;
   stroke:#f4e8c8;
@@ -224,6 +218,39 @@ button:focus-visible {outline:2px solid var(--gold);outline-offset:4px}
   stroke-linecap:round;
   stroke-linejoin:round;
 }
+
+/* CLICKABLE PRESENTS */
+
+.clickable-gift {
+  cursor:pointer;
+  transform-box:fill-box;
+  transform-origin:center;
+  transition:filter .25s ease;
+}
+.clickable-gift:hover {
+  filter:drop-shadow(0 0 9px #e4c77f);
+}
+.clickable-gift:active {
+  filter:brightness(1.25);
+}
+.clickable-gift:focus-visible {
+  outline:none;
+  filter:drop-shadow(0 0 12px #e4c77f);
+}
+.gift-tag {
+  fill:#f3eee4;
+  stroke:#d8bd85;
+  stroke-width:1;
+}
+.gift-tag-text {
+  fill:#29372b;
+  font-family:'DM Sans',sans-serif;
+  font-size:9px;
+  font-weight:700;
+  letter-spacing:.4px;
+  pointer-events:none;
+}
+
 .hero-caption {
   font-family:'Playfair Display',serif;
   font-style:italic;
@@ -485,7 +512,7 @@ button:focus-visible {outline:2px solid var(--gold);outline-offset:4px}
   margin-top:45px;
 }
 
-/* INDIVIDUAL THEMES */
+/* THEMES */
 
 .theme-jai {
   --page-bg:#190e12;
@@ -662,7 +689,7 @@ button:focus-visible {outline:2px solid var(--gold);outline-offset:4px}
 
 <header class="topbar">
   <div class="brand">december<span>.</span>with love</div>
-  <button class="sound-button" id="soundToggle">SOUND OFF</button>
+  <button class="sound-button" id="soundToggle">MUSIC ON</button>
 </header>
 
 <main>
@@ -679,11 +706,11 @@ button:focus-visible {outline:2px solid var(--gold);outline-offset:4px}
     reminders of how much you mean to me.
   </p>
 
-  <!-- CHRISTMAS TREE AND PRESENTS -->
+  <!-- CHRISTMAS TREE AND TEN CLICKABLE PRESENTS -->
 
   <div class="tree-scene">
 
-  <svg class="tree-art" viewBox="0 0 500 650"
+  <svg class="tree-art" viewBox="0 0 500 735"
        xmlns="http://www.w3.org/2000/svg">
 
     <!-- TREE STAR -->
@@ -778,71 +805,127 @@ button:focus-visible {outline:2px solid var(--gold);outline-offset:4px}
       M390 537 L390 546"/>
     </g>
 
-    <!-- PRESENT 1 -->
-    <g>
+    <!-- PRESENT 1: JAI -->
+    <g class="clickable-gift" data-friend="0" role="button" tabindex="0"
+       aria-label="Open Jai's letter">
       <rect class="gift-green gift-outline"
         x="30" y="545" width="110" height="86"/>
       <path class="gift-ribbon" d="M83 545 V631 M30 573 H140"/>
       <path class="gift-bow" d="M83 545 Q50 511 44 535 Q49 556 83 545
         Q116 511 123 535 Q116 556 83 545"/>
+      <rect class="gift-tag" x="43" y="588" width="77" height="17" rx="3"/>
+      <text class="gift-tag-text" x="81.5" y="600" text-anchor="middle">JAI</text>
     </g>
 
-    <!-- PRESENT 2 -->
-    <g>
+    <!-- PRESENT 2: KIRKZEN -->
+    <g class="clickable-gift" data-friend="1" role="button" tabindex="0"
+       aria-label="Open Kirkzen's letter">
       <rect class="gift-red gift-outline"
         x="116" y="568" width="110" height="63"/>
       <path class="gift-ribbon" d="M168 568 V631 M116 591 H226"/>
       <path class="gift-bow" d="M168 568 Q137 535 132 556 Q140 576 168 568
         Q198 535 205 556 Q200 576 168 568"/>
+      <rect class="gift-tag" x="129" y="598" width="77" height="17" rx="3"/>
+      <text class="gift-tag-text" x="167.5" y="610" text-anchor="middle">KIRKZEN</text>
     </g>
 
-    <!-- PRESENT 3 -->
-    <g>
+    <!-- PRESENT 3: PEARL -->
+    <g class="clickable-gift" data-friend="2" role="button" tabindex="0"
+       aria-label="Open Pearl's letter">
       <rect class="gift-cream gift-outline"
         x="195" y="580" width="125" height="80"/>
       <path class="gift-ribbon" d="M254 580 V660 M195 604 H320"/>
       <path class="gift-bow" d="M254 580 Q219 546 215 568 Q224 589 254 580
         Q284 546 293 568 Q286 589 254 580"/>
+      <rect class="gift-tag" x="219" y="617" width="70" height="17" rx="3"/>
+      <text class="gift-tag-text" x="254" y="629" text-anchor="middle">PEARL</text>
     </g>
 
-    <!-- PRESENT 4 -->
-    <g>
+    <!-- PRESENT 4: GAVIN -->
+    <g class="clickable-gift" data-friend="3" role="button" tabindex="0"
+       aria-label="Open Gavin's letter">
       <rect class="gift-green gift-outline"
         x="310" y="560" width="94" height="70"/>
       <path class="gift-ribbon" d="M355 560 V630 M310 583 H404"/>
       <path class="gift-bow" d="M355 560 Q327 528 321 547 Q329 568 355 560
         Q383 528 392 547 Q385 568 355 560"/>
+      <rect class="gift-tag" x="320" y="595" width="74" height="17" rx="3"/>
+      <text class="gift-tag-text" x="357" y="607" text-anchor="middle">GAVIN</text>
     </g>
 
-    <!-- PRESENT 5 -->
-    <g>
+    <!-- PRESENT 5: CHLOE -->
+    <g class="clickable-gift" data-friend="4" role="button" tabindex="0"
+       aria-label="Open Chloe's letter">
       <rect class="gift-red gift-outline"
         x="380" y="535" width="91" height="95"/>
       <path class="gift-ribbon" d="M423 535 V630 M380 565 H471"/>
       <path class="gift-bow" d="M423 535 Q391 501 387 521 Q397 543 423 535
         Q451 501 460 521 Q454 543 423 535"/>
+      <rect class="gift-tag" x="389" y="585" width="73" height="17" rx="3"/>
+      <text class="gift-tag-text" x="425.5" y="597" text-anchor="middle">CHLOE</text>
     </g>
 
-    <!-- PRESENT 6 -->
-    <g>
+    <!-- PRESENT 6: LEAL -->
+    <g class="clickable-gift" data-friend="5" role="button" tabindex="0"
+       aria-label="Open Leal's letter">
       <rect class="gift-cream gift-outline"
         x="340" y="615" width="70" height="42"/>
       <path class="gift-ribbon" d="M375 615 V657 M340 631 H410"/>
       <path class="gift-bow" d="M375 615 Q350 590 347 605 Q353 624 375 615
         Q398 590 404 605 Q399 624 375 615"/>
+      <rect class="gift-tag" x="346" y="634" width="58" height="15" rx="3"/>
+      <text class="gift-tag-text" x="375" y="645" text-anchor="middle">LEAL</text>
     </g>
 
-    <!-- PRESENT 7 -->
-    <g>
+    <!-- PRESENT 7: VIO -->
+    <g class="clickable-gift" data-friend="6" role="button" tabindex="0"
+       aria-label="Open Vio's letter">
       <rect class="gift-green gift-outline"
         x="76" y="620" width="72" height="40"/>
       <path class="gift-ribbon" d="M112 620 V660 M76 634 H148"/>
       <path class="gift-bow" d="M112 620 Q88 594 83 610 Q89 628 112 620
         Q135 594 141 610 Q135 628 112 620"/>
+      <rect class="gift-tag" x="82" y="636" width="60" height="15" rx="3"/>
+      <text class="gift-tag-text" x="112" y="647" text-anchor="middle">VIO</text>
+    </g>
+
+    <!-- PRESENT 8: JAM -->
+    <g class="clickable-gift" data-friend="7" role="button" tabindex="0"
+       aria-label="Open Jam's letter">
+      <rect class="gift-red gift-outline"
+        x="12" y="663" width="105" height="62"/>
+      <path class="gift-ribbon" d="M64 663 V725 M12 683 H117"/>
+      <path class="gift-bow" d="M64 663 Q36 637 31 654 Q37 674 64 663
+        Q91 637 98 654 Q91 674 64 663"/>
+      <rect class="gift-tag" x="30" y="691" width="69" height="17" rx="3"/>
+      <text class="gift-tag-text" x="64.5" y="703" text-anchor="middle">JAM</text>
+    </g>
+
+    <!-- PRESENT 9: JILIANNE -->
+    <g class="clickable-gift" data-friend="8" role="button" tabindex="0"
+       aria-label="Open Jilianne's letter">
+      <rect class="gift-cream gift-outline"
+        x="197" y="663" width="105" height="62"/>
+      <path class="gift-ribbon" d="M249 663 V725 M197 683 H302"/>
+      <path class="gift-bow" d="M249 663 Q221 637 216 654 Q222 674 249 663
+        Q276 637 283 654 Q276 674 249 663"/>
+      <rect class="gift-tag" x="207" y="691" width="85" height="17" rx="3"/>
+      <text class="gift-tag-text" x="249.5" y="703" text-anchor="middle">JILIANNE</text>
+    </g>
+
+    <!-- PRESENT 10: YOHAN -->
+    <g class="clickable-gift" data-friend="9" role="button" tabindex="0"
+       aria-label="Open Yohan's letter">
+      <rect class="gift-green gift-outline"
+        x="383" y="663" width="105" height="62"/>
+      <path class="gift-ribbon" d="M435 663 V725 M383 683 H488"/>
+      <path class="gift-bow" d="M435 663 Q407 637 402 654 Q408 674 435 663
+        Q462 637 469 654 Q462 674 435 663"/>
+      <rect class="gift-tag" x="393" y="691" width="84" height="17" rx="3"/>
+      <text class="gift-tag-text" x="435" y="703" text-anchor="middle">YOHAN</text>
     </g>
 
   </svg>
-
   </div>
 
   <div class="hero-caption">
@@ -882,10 +965,9 @@ button:focus-visible {outline:2px solid var(--gold);outline-offset:4px}
 </main>
 </section>
 
-<!-- INDIVIDUAL LETTER PAGES -->
+<!-- LETTER PAGES -->
 
 <section id="letterPage">
-
   <div class="page-background" id="pageBackground"></div>
 
   <div class="page-content">
@@ -910,7 +992,7 @@ button:focus-visible {outline:2px solid var(--gold);outline-offset:4px}
       <div class="letter-greeting" id="greeting"></div>
       <div class="letter-message" id="letterMessage"></div>
       <div class="letter-signoff">With all my appreciation,</div>
-      <div class="letter-signature">Your friend.</div>
+      <div class="letter-signature">from -S</div>
     </article>
 
     <div class="page-end">You are appreciated more than you know.</div>
@@ -1292,6 +1374,30 @@ grid.appendChild(card);
 });
 
 
+/* CLICKABLE PRESENTS */
+
+document.querySelectorAll(".clickable-gift").forEach(gift => {
+
+  const openGift = () => {
+    const index = Number(gift.dataset.friend);
+
+    if (index >= 0 && index < friends.length) {
+      openLetter(index);
+    }
+  };
+
+  gift.addEventListener("click", openGift);
+
+  gift.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      openGift();
+    }
+  });
+
+});
+
+
 /* OPEN LETTER */
 
 function openLetter(index){
@@ -1316,7 +1422,7 @@ document.getElementById("themeCaption").textContent=friend.caption;
 document.getElementById("greeting").textContent="Dear "+friend.name+",";
 document.getElementById("letterMessage").textContent=friend.letter;
 
-window.history.pushState({page:index},"","#"+friend.name.toLowerCase());
+history.pushState({page:index},"","#"+friend.name.toLowerCase());
 
 window.scrollTo({top:0,behavior:"instant"});
 
@@ -1378,26 +1484,106 @@ setTimeout(makeSnow,i*150);
 setInterval(makeSnow,500);
 
 
-/* SOUND EFFECTS */
+/* CHRISTMAS BACKGROUND MUSIC */
 
 let audioContext=null;
-let soundEnabled=false;
+let soundEnabled=true;
+let musicStarted=false;
+let musicTimer=null;
 
-function playSound(type){
+const melody=[
+523.25,659.25,783.99,659.25,
+587.33,698.46,880.00,698.46,
+523.25,659.25,783.99,1046.50,
+880.00,783.99,659.25,523.25
+];
 
-if(!soundEnabled)return;
+let melodyIndex=0;
+
+function initializeAudio(){
 
 if(!audioContext){
-audioContext=new(window.AudioContext||window.webkitAudioContext)();
+audioContext=new(
+window.AudioContext || window.webkitAudioContext
+)();
 }
+
+return audioContext;
+}
+
+function startChristmasMusic(){
+
+if(!soundEnabled || musicStarted)return;
+
+try{
+
+initializeAudio();
 
 if(audioContext.state==="suspended"){
 audioContext.resume();
 }
 
+musicStarted=true;
+
+function playNextNote(){
+
+if(!soundEnabled || !musicStarted)return;
+
+const now=audioContext.currentTime;
+const frequency=melody[melodyIndex];
+
+const oscillator=audioContext.createOscillator();
+const gain=audioContext.createGain();
+
+oscillator.type="sine";
+oscillator.frequency.value=frequency;
+
+gain.gain.setValueAtTime(.0001,now);
+
+gain.gain.exponentialRampToValueAtTime(
+.035,now+.08
+);
+
+gain.gain.exponentialRampToValueAtTime(
+.0001,now+.65
+);
+
+oscillator.connect(gain);
+gain.connect(audioContext.destination);
+
+oscillator.start(now);
+oscillator.stop(now+.7);
+
+melodyIndex=(melodyIndex+1)%melody.length;
+
+musicTimer=setTimeout(playNextNote,650);
+
+}
+
+playNextNote();
+
+}catch(error){
+musicStarted=false;
+}
+
+}
+
+function stopChristmasMusic(){
+
+musicStarted=false;
+clearTimeout(musicTimer);
+
+}
+
+function playSound(type){
+
+if(!soundEnabled || !audioContext)return;
+
 const now=audioContext.currentTime;
 
-const notes=type==="open"?[523.25,659.25,783.99]:[659.25,523.25];
+const notes=type==="open"
+?[523.25,659.25,783.99]
+:[659.25,523.25];
 
 notes.forEach((frequency,index)=>{
 
@@ -1408,8 +1594,14 @@ oscillator.type="sine";
 oscillator.frequency.value=frequency;
 
 gain.gain.setValueAtTime(.0001,now+index*.13);
-gain.gain.exponentialRampToValueAtTime(.045,now+index*.13+.03);
-gain.gain.exponentialRampToValueAtTime(.0001,now+index*.13+.35);
+
+gain.gain.exponentialRampToValueAtTime(
+.025,now+index*.13+.03
+);
+
+gain.gain.exponentialRampToValueAtTime(
+.0001,now+index*.13+.35
+);
 
 oscillator.connect(gain);
 gain.connect(audioContext.destination);
@@ -1421,20 +1613,57 @@ oscillator.stop(now+index*.13+.4);
 
 }
 
-document.getElementById("soundToggle").addEventListener("click",async()=>{
+
+/* ATTEMPT AUTOPLAY */
+
+window.addEventListener("load",()=>{
+
+startChristmasMusic();
+
+});
+
+/* START AFTER FIRST INTERACTION IF AUTOPLAY IS BLOCKED */
+
+function unlockMusic(event){
+
+if(event.target.closest("#soundToggle"))return;
+
+if(soundEnabled){
+startChristmasMusic();
+}
+
+document.removeEventListener("pointerdown",unlockMusic);
+document.removeEventListener("keydown",unlockMusic);
+
+}
+
+document.addEventListener("pointerdown",unlockMusic);
+document.addEventListener("keydown",unlockMusic);
+
+
+/* MUSIC BUTTON */
+
+const soundButton=document.getElementById("soundToggle");
+
+soundButton.textContent="MUSIC ON";
+
+soundButton.addEventListener("click",async()=>{
 
 soundEnabled=!soundEnabled;
 
 if(soundEnabled){
-if(!audioContext){
-audioContext=new(window.AudioContext||window.webkitAudioContext)();
-}
-await audioContext.resume();
-playSound("open");
-}
 
-document.getElementById("soundToggle").textContent=
-soundEnabled?"SOUND ON":"SOUND OFF";
+startChristmasMusic();
+
+soundButton.textContent="MUSIC ON";
+
+}else{
+
+stopChristmasMusic();
+
+soundButton.textContent="MUSIC OFF";
+
+}
 
 });
 
