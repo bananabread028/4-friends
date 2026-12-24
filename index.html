@@ -4,129 +4,97 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>For My Favorite People | Christmas 2026</title>
+<title>Christmas, With Love — From S</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Space+Mono&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --bg:#101e19;
-  --green:#203d30;
-  --gold:#d9bd83;
+  --gold:#dfc38b;
   --cream:#f5eddf;
-  --muted:#b9b5a8;
-  --red:#9c4447;
+  --dark:#101b16;
+  --green:#183a2b;
 }
 
-* { box-sizing:border-box; margin:0; padding:0; }
+* {box-sizing:border-box;margin:0;padding:0}
 
-html { scroll-behavior:smooth; }
+html {scroll-behavior:smooth}
 
 body {
-  background:var(--bg);
+  background:var(--dark);
   color:var(--cream);
   font-family:'DM Sans',sans-serif;
   overflow-x:hidden;
 }
 
-button { font:inherit; cursor:pointer; }
+button {font-family:inherit;cursor:pointer}
 
 button:focus-visible {
   outline:2px solid var(--gold);
   outline-offset:5px;
 }
 
-/* GENERAL */
-
-.noise {
-  position:fixed;
-  inset:0;
-  pointer-events:none;
-  z-index:100;
-  opacity:.035;
-  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
-}
-
-.gold-line {
-  width:45px;
-  height:1px;
-  background:var(--gold);
-  margin:20px auto;
-}
-
-.eyebrow {
-  font-family:'Space Mono',monospace;
-  text-transform:uppercase;
-  letter-spacing:3px;
-  font-size:9px;
-  color:var(--gold);
-}
-
-/* HOMEPAGE */
+/* ==================================
+   HOMEPAGE
+================================== */
 
 #home {
   min-height:100vh;
-  background:
-    radial-gradient(ellipse at 50% 25%,#315442 0%,transparent 55%),
-    linear-gradient(150deg,#142c23,#0d1a16 85%);
   position:relative;
   overflow:hidden;
+  background:
+    radial-gradient(ellipse at 50% 25%,#355a43 0%,transparent 45%),
+    linear-gradient(155deg,#142e23,#0b1914 80%);
 }
 
 .topbar {
   height:65px;
-  padding:0 7%;
+  padding:0 6%;
   display:flex;
-  align-items:center;
   justify-content:space-between;
-  border-bottom:1px solid #ffffff12;
+  align-items:center;
+  border-bottom:1px solid #ffffff15;
   position:relative;
   z-index:5;
 }
 
 .brand {
   font-family:'Playfair Display',serif;
-  font-size:17px;
-  letter-spacing:1px;
+  font-size:15px;
+  letter-spacing:2px;
 }
 
-.brand span { color:var(--gold); }
+.brand span {color:var(--gold)}
 
-.top-right {
-  display:flex;
-  align-items:center;
-  gap:17px;
+.year {
+  font-family:'Space Mono',monospace;
+  font-size:9px;
+  color:#d8c59d;
+  letter-spacing:2px;
 }
-
-.audio-button {
-  background:transparent;
-  color:var(--gold);
-  border:1px solid #d9bd8355;
-  border-radius:30px;
-  padding:9px 14px;
-  font-size:10px;
-  letter-spacing:1px;
-  transition:.3s;
-}
-
-.audio-button:hover { background:#ffffff13; }
 
 .hero {
   text-align:center;
-  padding:75px 20px 30px;
+  padding:65px 18px 10px;
   position:relative;
   z-index:2;
+}
+
+.eyebrow {
+  color:var(--gold);
+  font-family:'Space Mono',monospace;
+  font-size:9px;
+  letter-spacing:3px;
+  text-transform:uppercase;
 }
 
 .hero h1 {
   font-family:'Playfair Display',serif;
   font-weight:500;
-  font-size:clamp(43px,8vw,83px);
-  line-height:1.08;
-  margin:20px 0;
-  letter-spacing:-2px;
+  font-size:clamp(43px,8vw,76px);
+  line-height:1.1;
+  margin:18px 0;
 }
 
 .hero h1 em {
@@ -134,356 +102,478 @@ button:focus-visible {
   font-weight:400;
 }
 
-.hero-description {
-  color:#c7cabb;
-  max-width:470px;
-  margin:0 auto;
-  font-size:13px;
+.hero p {
+  color:#c4cdbf;
+  max-width:450px;
+  margin:auto;
+  font-size:12px;
   line-height:2;
 }
 
-/* CUSTOM CHRISTMAS TREE */
+/* ==================================
+   DETAILED CHRISTMAS TREE
+================================== */
 
-.tree-stage {
-  width:220px;
-  height:275px;
+.tree-area {
+  width:min(440px,100%);
+  height:540px;
+  margin:0 auto;
   position:relative;
-  margin:35px auto 10px;
-  animation:treeFloat 5s ease-in-out infinite;
 }
 
-@keyframes treeFloat {
-  0%,100% { transform:translateY(0); }
-  50% { transform:translateY(-7px); }
+.tree-glow {
+  position:absolute;
+  width:370px;
+  height:390px;
+  top:40px;
+  left:50%;
+  transform:translateX(-50%);
+  background:#d9c08416;
+  filter:blur(65px);
+  border-radius:50%;
 }
 
-.tree-star {
+.tree {
+  width:320px;
+  height:405px;
   position:absolute;
   top:0;
   left:50%;
   transform:translateX(-50%);
-  width:23px;
-  height:23px;
-  background:#f4d99b;
-  clip-path:polygon(50% 0%,62% 35%,100% 38%,72% 60%,80% 100%,50% 76%,20% 100%,28% 60%,0 38%,38% 35%);
-  filter:drop-shadow(0 0 12px #ffe6a4);
-  animation:starGlow 2s infinite alternate;
 }
 
-@keyframes starGlow {
-  to { filter:drop-shadow(0 0 25px #ffe6a4); }
+.tree-star {
+  position:absolute;
+  z-index:8;
+  top:0;
+  left:50%;
+  transform:translateX(-50%);
+  width:36px;
+  height:36px;
+  background:linear-gradient(135deg,#fff0b9,#d6a94f);
+  clip-path:polygon(50% 0,62% 34%,100% 38%,72% 61%,81% 100%,50% 77%,19% 100%,28% 61%,0 38%,38% 34%);
+  filter:drop-shadow(0 0 12px #ffe7a0);
+  animation:starPulse 2s ease-in-out infinite alternate;
 }
 
-.tree-layer {
+@keyframes starPulse {
+  to {filter:drop-shadow(0 0 25px #ffe8a3)}
+}
+
+.branch {
   position:absolute;
   left:50%;
   transform:translateX(-50%);
-  background:linear-gradient(90deg,#153a2b,#39704b 48%,#163a2b);
-  filter:drop-shadow(0 8px 10px #0005);
+  background:linear-gradient(90deg,#102d20,#285c3a 45%,#39744a 53%,#163e2b);
   clip-path:polygon(50% 0,100% 100%,0 100%);
+  filter:drop-shadow(0 8px 5px #0006);
 }
 
-.layer-one { top:28px;width:90px;height:95px; }
-.layer-two { top:70px;width:145px;height:115px; }
-.layer-three { top:116px;width:200px;height:125px; }
+.b1 {top:28px;width:115px;height:120px}
+.b2 {top:85px;width:185px;height:140px}
+.b3 {top:150px;width:255px;height:145px}
+.b4 {top:215px;width:320px;height:155px}
 
-.tree-trunk {
+.tree-center {
   position:absolute;
-  bottom:0;
   left:50%;
+  top:45px;
+  height:315px;
+  width:2px;
   transform:translateX(-50%);
-  width:24px;
-  height:34px;
-  background:linear-gradient(90deg,#553523,#91613b,#553523);
-}
-
-.tree-decoration {
-  position:absolute;
-  width:9px;
-  height:9px;
-  border-radius:50%;
-  background:#e8bd75;
-  box-shadow:0 0 12px #e8bd75;
+  background:linear-gradient(transparent,#b5a16b55,transparent);
   z-index:3;
-  animation:ornamentGlow 2s infinite alternate;
 }
 
-.tree-decoration.red { background:#b95355;box-shadow:0 0 12px #b95355; }
-.tree-decoration.white { background:#f5e8cb;box-shadow:0 0 12px #f5e8cb; }
-
-@keyframes ornamentGlow {
-  to { opacity:.55; }
-}
-
-.tree-garland {
+.trunk {
   position:absolute;
-  z-index:4;
-  width:140px;
-  height:85px;
-  top:85px;
-  left:40px;
-  border-bottom:1px solid #dfc17e;
-  border-radius:50%;
-  transform:rotate(10deg);
-  opacity:.8;
+  left:50%;
+  bottom:28px;
+  transform:translateX(-50%);
+  height:60px;
+  width:36px;
+  background:linear-gradient(90deg,#432b1b,#805433,#4c301d);
+  border-radius:3px;
 }
 
-.tree-garland.second {
-  top:145px;
-  left:13px;
-  width:195px;
-  height:80px;
+.ornament {
+  position:absolute;
+  width:13px;
+  height:13px;
+  border-radius:50%;
+  z-index:7;
+  box-shadow:inset -3px -3px 4px #0005,0 0 12px currentColor;
+  background:#d7b96d;
+  color:#d7b96d;
+}
+
+.ornament.red {background:#a84245;color:#a84245}
+.ornament.silver {background:#e4ddc9;color:#e4ddc9}
+.ornament.blue {background:#789aab;color:#789aab}
+
+.ornament:before {
+  content:"";
+  position:absolute;
+  height:4px;
+  width:5px;
+  background:#e8d8b0;
+  top:-3px;
+  left:4px;
+  border-radius:2px;
+}
+
+.light-string {
+  position:absolute;
+  z-index:5;
+  border-bottom:2px solid #e7c77b;
+  border-radius:50%;
+  opacity:.85;
+}
+
+.light-string.one {
+  width:135px;
+  height:65px;
+  top:90px;
+  left:92px;
+  transform:rotate(12deg);
+}
+
+.light-string.two {
+  width:225px;
+  height:95px;
+  top:174px;
+  left:47px;
   transform:rotate(-5deg);
 }
 
-.tree-ground {
+.light-string.three {
+  width:280px;
+  height:95px;
+  top:250px;
+  left:20px;
+  transform:rotate(4deg);
+}
+
+.tiny-light {
   position:absolute;
-  bottom:0;
-  width:250px;
-  height:12px;
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:#ffe6a1;
+  box-shadow:0 0 9px #ffe6a1;
+  z-index:7;
+  animation:twinkle 1.6s infinite alternate;
+}
+
+@keyframes twinkle {
+  from {opacity:.4}
+  to {opacity:1;box-shadow:0 0 13px #ffe6a1}
+}
+
+.tree-ribbon {
+  position:absolute;
+  z-index:6;
+  height:8px;
+  width:48px;
+  border-radius:50%;
+  border-top:2px solid #b65b50;
+  transform:rotate(-20deg);
+}
+
+/* TREE GROUND */
+
+.snow-ground {
+  position:absolute;
+  bottom:110px;
   left:50%;
   transform:translateX(-50%);
-  border-radius:50%;
-  background:#d9bd8320;
-  filter:blur(9px);
+  width:410px;
+  height:30px;
+  background:radial-gradient(ellipse,#f0eadb35,transparent 70%);
+  filter:blur(8px);
 }
 
-.hero-caption {
+/* ==================================
+   PRESENTS
+================================== */
+
+.gift-area {
+  position:relative;
+  z-index:9;
+  width:min(740px,100%);
+  margin:-110px auto 0;
+  padding:0 15px;
+}
+
+.gift-instruction {
+  text-align:center;
+  color:#e1d1aa;
   font-family:'Cormorant Garamond',serif;
-  font-size:21px;
   font-style:italic;
-  color:var(--gold);
-  margin:12px auto 0;
+  font-size:20px;
+  margin-bottom:23px;
 }
 
-/* SNOW */
+.gifts {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  align-items:flex-end;
+  gap:17px 15px;
+}
+
+.gift {
+  width:105px;
+  height:125px;
+  border:0;
+  background:transparent;
+  color:var(--cream);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-end;
+  transition:transform .3s;
+  animation:giftAppear .8s both;
+}
+
+.gift:hover {
+  transform:translateY(-10px) scale(1.04);
+}
+
+@keyframes giftAppear {
+  from {opacity:0;transform:translateY(20px)}
+  to {opacity:1;transform:translateY(0)}
+}
+
+.gift-box {
+  width:76px;
+  height:65px;
+  position:relative;
+  background:var(--gift);
+  box-shadow:inset -8px 0 #0002,0 10px 20px #0004;
+  border-radius:2px;
+  transition:.3s;
+}
+
+.gift:hover .gift-box {
+  filter:brightness(1.2);
+}
+
+.gift-box:before {
+  content:"";
+  position:absolute;
+  top:-12px;
+  left:-5px;
+  width:86px;
+  height:14px;
+  background:var(--gift);
+  border-radius:2px;
+  box-shadow:0 2px 4px #0004;
+}
+
+.gift-ribbon-v {
+  position:absolute;
+  width:12px;
+  height:100%;
+  background:var(--ribbon);
+  left:32px;
+  top:0;
+}
+
+.gift-ribbon-h {
+  position:absolute;
+  width:100%;
+  height:9px;
+  background:var(--ribbon);
+  top:24px;
+}
+
+.gift-bow {
+  position:absolute;
+  width:24px;
+  height:15px;
+  top:-25px;
+  left:25px;
+  border:4px solid var(--ribbon);
+  border-radius:50% 50% 0 50%;
+  transform:rotate(15deg);
+}
+
+.gift-bow:after {
+  content:"";
+  position:absolute;
+  width:24px;
+  height:15px;
+  border:4px solid var(--ribbon);
+  border-radius:50% 50% 50% 0;
+  left:12px;
+  top:-4px;
+  transform:rotate(-25deg);
+}
+
+.gift-tag {
+  position:relative;
+  background:#f0dfb8;
+  color:#463b2d;
+  min-width:90px;
+  padding:6px 9px;
+  margin-top:10px;
+  transform:rotate(-2deg);
+  box-shadow:0 3px 6px #0004;
+  font-family:'Cormorant Garamond',serif;
+  font-size:16px;
+  font-weight:600;
+}
+
+.gift-tag:before {
+  content:"";
+  position:absolute;
+  width:5px;
+  height:5px;
+  border-radius:50%;
+  background:#7e5d3c;
+  top:3px;
+  left:50%;
+  transform:translateX(-50%);
+}
+
+.gift-hint {
+  font-family:'Space Mono',monospace;
+  color:#c9bd9e;
+  font-size:8px;
+  letter-spacing:1px;
+  margin-top:5px;
+}
+
+.home-footer {
+  text-align:center;
+  border-top:1px solid #ffffff18;
+  margin-top:65px;
+  padding:30px 15px;
+  color:#b9b9a8;
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:17px;
+}
+
+/* ==================================
+   SNOW
+================================== */
 
 .snowflake {
   position:fixed;
-  top:-20px;
+  top:-15px;
   color:#fff;
   opacity:.55;
   pointer-events:none;
-  z-index:10;
-  animation:snowFall linear forwards;
+  z-index:20;
+  animation:fall linear forwards;
 }
 
-@keyframes snowFall {
-  to { transform:translate3d(45px,110vh,0) rotate(360deg);opacity:0; }
+@keyframes fall {
+  to {transform:translate(45px,110vh) rotate(360deg);opacity:0}
 }
 
-/* LETTER COLLECTION */
-
-.collection {
-  max-width:1020px;
-  padding:70px 24px 90px;
-  margin:auto;
-  position:relative;
-  z-index:2;
-}
-
-.collection-header { text-align:center;margin-bottom:40px; }
-
-.collection-header h2 {
-  font-family:'Playfair Display',serif;
-  font-size:38px;
-  font-weight:500;
-  margin:15px 0;
-}
-
-.collection-header p {
-  color:#b9c1b6;
-  font-size:12px;
-  line-height:1.8;
-}
-
-.friend-grid {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:13px;
-}
-
-.friend-card {
-  position:relative;
-  overflow:hidden;
-  background:linear-gradient(135deg,#ffffff0d,#ffffff04);
-  border:1px solid #ffffff19;
-  border-radius:5px;
-  min-height:130px;
-  padding:23px;
-  color:var(--cream);
-  text-align:left;
-  transition:transform .35s,border-color .35s,background .35s;
-}
-
-.friend-card:hover {
-  transform:translateY(-5px);
-  border-color:#d9bd8377;
-  background:#ffffff13;
-}
-
-.card-number {
-  font-family:'Space Mono',monospace;
-  color:#c9a969;
-  font-size:9px;
-  letter-spacing:2px;
-}
-
-.card-name {
-  font-family:'Playfair Display',serif;
-  font-size:25px;
-  margin:12px 0 5px;
-}
-
-.card-description {
-  color:#b9bdb2;
-  font-size:10px;
-  line-height:1.7;
-  max-width:220px;
-}
-
-.card-flower {
-  position:absolute;
-  right:17px;
-  bottom:13px;
-  width:55px;
-  height:55px;
-  opacity:.7;
-  transition:.4s;
-}
-
-.friend-card:hover .card-flower {
-  transform:rotate(20deg) scale(1.12);
-}
-
-.card-flower svg { width:100%;height:100%; }
-
-.open-label {
-  display:inline-block;
-  margin-top:12px;
-  color:var(--gold);
-  font-family:'Space Mono',monospace;
-  font-size:8px;
-  letter-spacing:1px;
-}
-
-/* FOOTER */
-
-.home-footer {
-  border-top:1px solid #ffffff17;
-  padding:30px 15px;
-  text-align:center;
-  color:#a9afa3;
-  font-family:'Cormorant Garamond',serif;
-  font-size:17px;
-  font-style:italic;
-}
-
-/* LETTER PAGE */
+/* ==================================
+   LETTER PAGE GENERAL
+================================== */
 
 #letterPage {
   display:none;
   min-height:100vh;
   position:relative;
   overflow:hidden;
-  padding-bottom:70px;
-  animation:pageEnter .8s ease both;
-  background:#14251f;
+  padding-bottom:75px;
+  animation:enter .7s ease both;
 }
 
-@keyframes pageEnter {
-  from { opacity:0;transform:translateY(12px); }
-  to { opacity:1;transform:translateY(0); }
+@keyframes enter {
+  from {opacity:0;transform:translateY(12px)}
+  to {opacity:1;transform:translateY(0)}
 }
 
-.page-topbar {
+.page-nav {
   height:65px;
   padding:0 6%;
   display:flex;
   align-items:center;
   justify-content:space-between;
-  border-bottom:1px solid #ffffff22;
+  border-bottom:1px solid #ffffff25;
   position:relative;
-  z-index:5;
+  z-index:10;
 }
 
-.back-button {
-  border:1px solid #ffffff44;
-  background:#ffffff08;
+.back {
+  background:transparent;
+  border:1px solid #ffffff55;
   color:inherit;
-  padding:10px 15px;
-  font-size:10px;
+  padding:10px 14px;
+  font-size:9px;
   letter-spacing:1px;
-  transition:.3s;
 }
 
-.back-button:hover { background:#ffffff22; }
+.back:hover {background:#ffffff19}
 
-.page-brand {
+.page-logo {
   font-family:'Playfair Display',serif;
-  font-size:15px;
+  font-size:14px;
 }
 
-.page-content {
-  max-width:790px;
-  margin:65px auto 0;
-  padding:0 22px;
+.page-main {
+  max-width:900px;
+  margin:55px auto;
+  padding:0 23px;
   position:relative;
   z-index:3;
 }
 
-.page-intro {
+.page-heading {
   text-align:center;
   margin-bottom:30px;
 }
 
-.page-intro .eyebrow { margin-bottom:17px; }
-
-.page-intro h2 {
+.page-heading h2 {
   font-family:'Playfair Display',serif;
-  font-size:clamp(48px,8vw,75px);
+  font-size:clamp(45px,8vw,76px);
   font-weight:500;
   line-height:1.05;
 }
 
-.page-intro p {
-  margin-top:14px;
+.page-heading p {
   font-family:'Cormorant Garamond',serif;
+  font-size:22px;
   font-style:italic;
-  font-size:21px;
-  color:#d9cba9;
+  margin-top:12px;
 }
 
-.page-flower {
-  width:100px;
-  height:100px;
-  margin:0 auto 20px;
-  filter:drop-shadow(0 0 20px #ffffff25);
+.flower-display {
+  width:90px;
+  height:110px;
+  margin:0 auto 15px;
 }
 
-.page-flower svg { width:100%;height:100%; }
+.flower-display svg {width:100%;height:100%}
+
+.flower-display path {stroke-linecap:round}
 
 .identity {
   display:flex;
   justify-content:center;
   flex-wrap:wrap;
-  gap:25px;
-  margin:30px auto 35px;
+  gap:35px;
+  margin:25px auto 30px;
 }
 
-.identity-item {
-  text-align:center;
-  min-width:105px;
-}
+.identity-item {text-align:center}
 
-.identity-item .label {
+.identity-label {
   display:block;
   font-family:'Space Mono',monospace;
   font-size:8px;
   letter-spacing:2px;
-  color:#d5bd88;
-  margin-bottom:8px;
   text-transform:uppercase;
+  opacity:.7;
+  margin-bottom:7px;
 }
 
 .identity-item strong {
@@ -492,471 +582,586 @@ button:focus-visible {
   font-weight:500;
 }
 
-.animal-art {
-  width:100%;
-  height:65px;
-  margin-bottom:5px;
+.animal-display {
+  width:110px;
+  height:52px;
+  margin:auto;
 }
 
-.animal-art svg { width:100%;height:100%; }
-
-/* LETTER PAPER */
+.animal-display svg {width:100%;height:100%}
 
 .letter-paper {
-  background:#f5efe3;
-  color:#37382f;
-  padding:clamp(28px,7vw,65px);
-  position:relative;
+  max-width:760px;
+  margin:25px auto;
+  padding:clamp(28px,6vw,65px);
+  background:#f5eee1;
+  color:#38382f;
   box-shadow:0 25px 80px #0005;
-  border-radius:2px;
-  margin-top:25px;
+  position:relative;
 }
 
 .letter-paper:before {
   content:"";
   position:absolute;
-  inset:9px;
-  border:1px solid #bca98166;
+  inset:10px;
+  border:1px solid #c5ae8466;
   pointer-events:none;
 }
 
-.paper-top {
-  text-align:center;
-  color:#a78c5f;
-  font-size:10px;
-  letter-spacing:7px;
-  margin-bottom:35px;
-}
-
-.paper-message {
+.letter-content {
   font-family:'Cormorant Garamond',serif;
   font-size:20px;
-  line-height:1.85;
+  line-height:1.9;
   white-space:pre-line;
 }
 
-.paper-message::first-letter {
-  font-size:42px;
-  color:#8d6650;
+.letter-content::first-letter {
   float:left;
+  font-size:47px;
   line-height:1;
   padding:5px 7px 0 0;
+  color:#a07d50;
 }
 
-.paper-signoff {
-  margin-top:35px;
+.paper-decoration {
+  text-align:center;
+  color:#a68b5d;
+  letter-spacing:8px;
+  font-size:12px;
+  margin-bottom:30px;
+}
+
+.signature {
+  margin-top:38px;
   text-align:right;
   font-family:'Cormorant Garamond',serif;
-  font-size:20px;
+  font-size:21px;
   font-style:italic;
-  color:#735e49;
+  color:#796044;
 }
 
-.paper-signoff strong {
+.signature strong {
   display:block;
   font-family:'Playfair Display',serif;
-  font-size:24px;
+  font-style:normal;
+  font-size:25px;
   font-weight:500;
-  margin-top:7px;
+  margin-top:8px;
 }
 
-.page-bottom {
+.page-footer {
   text-align:center;
-  margin-top:38px;
+  margin-top:35px;
   font-family:'Cormorant Garamond',serif;
   font-style:italic;
-  font-size:18px;
-  color:#e5d4ac;
+  font-size:20px;
 }
 
-/* PAGE DECORATIONS */
+/* ==================================
+   JAI - RACING / UNSTABLE SMP
+================================== */
 
-.decor {
-  position:absolute;
-  pointer-events:none;
-  z-index:1;
-}
-
-.decor-line {
-  width:1px;
-  height:250px;
-  background:linear-gradient(transparent,#d9bd8377,transparent);
-  top:100px;
-}
-
-.decor-left { left:7%; }
-.decor-right { right:7%; }
-
-.corner {
-  position:absolute;
-  width:90px;
-  height:90px;
-  border:1px solid #ffffff30;
-  opacity:.5;
-}
-
-.corner.tl { top:85px;left:20px;border-right:0;border-bottom:0; }
-.corner.tr { top:85px;right:20px;border-left:0;border-bottom:0; }
-.corner.bl { bottom:30px;left:20px;border-right:0;border-top:0; }
-.corner.br { bottom:30px;right:20px;border-left:0;border-top:0; }
-
-/* THEME: JAI - RACING / UNSTABLE SMP */
-
-body[data-theme="racing"] #letterPage {
+body[data-theme="jai"] #letterPage {
   background:
-    repeating-linear-gradient(135deg,transparent 0 45px,#ffffff05 45px 90px),
-    radial-gradient(ellipse at 50% 10%,#752c35,#151518 70%);
+    repeating-linear-gradient(135deg,transparent 0 60px,#ffffff04 60px 120px),
+    radial-gradient(ellipse at top,#6e252d,#151719 75%);
 }
 
-body[data-theme="racing"] .page-intro h2 {
+body[data-theme="jai"] .page-main {
+  max-width:1050px;
+}
+
+body[data-theme="jai"] .page-heading {
+  text-align:left;
+  padding:30px 8%;
+  border-left:5px solid #c63e45;
+  background:linear-gradient(90deg,#ffffff0b,transparent);
+}
+
+body[data-theme="jai"] .page-heading h2 {
   font-family:'Space Mono',monospace;
   text-transform:uppercase;
   letter-spacing:-3px;
-  text-shadow:4px 4px #a83e42;
+  text-shadow:4px 4px #8d2e36;
 }
 
-body[data-theme="racing"] .page-intro .eyebrow { color:#f2b5a4; }
-body[data-theme="racing"] .letter-paper { border-top:7px solid #a83e42; }
+body[data-theme="jai"] .page-heading p {color:#e7c5bd}
 
-body[data-theme="racing"] .theme-banner {
-  font-family:'Space Mono',monospace;
-  color:#f4d0bd;
+body[data-theme="jai"] .letter-paper {
+  border-top:7px solid #a93c43;
+  border-bottom:7px solid #a93c43;
 }
 
-/* THEME: KIRKZEN - MINECRAFT ARG */
+body[data-theme="jai"] .letter-paper:after {
+  content:"";
+  display:block;
+  height:7px;
+  margin-top:35px;
+  background:repeating-linear-gradient(90deg,#181818 0 15px,#f5eee1 15px 30px);
+}
 
-body[data-theme="minecraft"] #letterPage {
-  background-color:#17291d;
+body[data-theme="jai"] .identity {justify-content:flex-start;padding-left:8%}
+
+/* ==================================
+   KIRKZEN - MINECRAFT ARG
+================================== */
+
+body[data-theme="kirkzen"] #letterPage {
+  background-color:#17251b;
   background-image:
     linear-gradient(#ffffff08 1px,transparent 1px),
     linear-gradient(90deg,#ffffff08 1px,transparent 1px),
-    radial-gradient(ellipse at top,#4a713e,#15231b 75%);
+    radial-gradient(ellipse at top,#3d6240,#111c15 75%);
   background-size:35px 35px,35px 35px,auto;
 }
 
-body[data-theme="minecraft"] .page-intro h2 {
+body[data-theme="kirkzen"] .page-heading {
+  padding:25px;
+  border:2px dashed #8aab72;
+  background:#0d1b14b9;
+}
+
+body[data-theme="kirkzen"] .page-heading h2 {
   font-family:'Space Mono',monospace;
-  font-size:clamp(30px,6vw,55px);
-  text-shadow:4px 4px #17291d;
+  font-size:clamp(32px,6vw,58px);
+  text-shadow:4px 4px #273c2a;
 }
 
-body[data-theme="minecraft"] .letter-paper {
-  border-top:8px solid #688e50;
-  background:#e8e6d8;
+body[data-theme="kirkzen"] .letter-paper {
+  background:#e6e5d5;
+  border:8px solid #668a4c;
+  box-shadow:8px 8px #0005;
 }
 
-body[data-theme="minecraft"] .paper-message { font-family:'DM Sans',sans-serif;font-size:14px;line-height:2; }
+body[data-theme="kirkzen"] .letter-content {
+  font-family:'DM Sans',sans-serif;
+  font-size:14px;
+  line-height:2;
+}
 
-/* THEME: PEARL - ADA WONG */
+/* ==================================
+   PEARL - ADA WONG
+================================== */
 
-body[data-theme="ada"] #letterPage {
+body[data-theme="pearl"] #letterPage {
   background:
-    radial-gradient(ellipse at 50% 20%,#7d293d,#18171d 75%);
+    radial-gradient(ellipse at 80% 10%,#a33c50,#351c2b 40%,#15151b 85%);
 }
 
-body[data-theme="ada"] .page-intro h2 {
+body[data-theme="pearl"] .page-main {
+  max-width:820px;
+}
+
+body[data-theme="pearl"] .page-heading {
+  text-align:right;
+  padding:35px 9%;
+  border-right:1px solid #e0a9a766;
+}
+
+body[data-theme="pearl"] .page-heading h2 {
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  letter-spacing:5px;
+}
+
+body[data-theme="pearl"] .letter-paper {
+  border-left:5px solid #96384c;
+  background:#f4ebdf;
+}
+
+body[data-theme="pearl"] .flower-display {margin-left:auto;margin-right:9%}
+
+/* ==================================
+   GAVIN - MINECRAFT
+================================== */
+
+body[data-theme="gavin"] #letterPage {
+  background:
+    linear-gradient(90deg,#ffffff07 1px,transparent 1px),
+    linear-gradient(#ffffff07 1px,transparent 1px),
+    radial-gradient(ellipse at top,#4c6b38,#132019 75%);
+  background-size:40px 40px;
+}
+
+body[data-theme="gavin"] .page-heading h2 {
+  font-family:'Space Mono',monospace;
+  text-shadow:5px 5px #203a24;
+}
+
+body[data-theme="gavin"] .page-heading {
+  background:#203c29aa;
+  border-bottom:8px solid #819c53;
+  padding:30px;
+}
+
+body[data-theme="gavin"] .letter-paper {
+  border:8px solid #76984e;
+  background:#e8e5d6;
+}
+
+body[data-theme="gavin"] .letter-content {
+  font-family:'DM Sans',sans-serif;
+  font-size:14px;
+  line-height:2;
+}
+
+/* ==================================
+   CHLOE - COZY CATS
+================================== */
+
+body[data-theme="chloe"] #letterPage {
+  background:
+    radial-gradient(circle at 15% 15%,#fff2df16 0 2px,transparent 3px),
+    radial-gradient(circle at 85% 55%,#fff2df17 0 2px,transparent 3px),
+    linear-gradient(135deg,#665c51,#39423e 80%);
+  background-size:65px 65px,85px 85px,auto;
+}
+
+body[data-theme="chloe"] .page-main {
+  max-width:770px;
+}
+
+body[data-theme="chloe"] .page-heading h2 {
   font-family:'Cormorant Garamond',serif;
   font-style:italic;
   letter-spacing:2px;
 }
 
-body[data-theme="ada"] .letter-paper { border-top:7px solid #963c4e; }
-body[data-theme="ada"] .page-intro .eyebrow { color:#e7b0b4; }
+body[data-theme="chloe"] .letter-paper {
+  background:#f5eddf;
+  border-radius:12px;
+  box-shadow:0 20px 60px #0004;
+}
 
-/* THEME: GAVIN - MINECRAFT */
+body[data-theme="chloe"] .letter-paper:before {
+  border:1px dashed #b6a48a;
+  border-radius:8px;
+}
 
-body[data-theme="gavin"] #letterPage {
+body[data-theme="chloe"] .page-footer {color:#f2d9c2}
+
+/* ==================================
+   LEAL - GOKAIGER
+================================== */
+
+body[data-theme="leal"] #letterPage {
   background:
-    linear-gradient(90deg,#0002 1px,transparent 1px),
-    linear-gradient(#0002 1px,transparent 1px),
-    radial-gradient(ellipse at top,#526e38,#14231b);
-  background-size:45px 45px;
+    radial-gradient(ellipse at top,#843d4a,#202239 65%,#111827);
 }
 
-body[data-theme="gavin"] .page-intro h2 {
-  font-family:'Space Mono',monospace;
-  text-shadow:4px 4px #263f27;
+body[data-theme="leal"] .page-heading {
+  border-bottom:1px solid #d7ad7355;
+  padding-bottom:35px;
 }
 
-body[data-theme="gavin"] .letter-paper {
-  border-top:8px solid #789b4f;
-}
-
-/* THEME: CHLOE - CATS */
-
-body[data-theme="chloe"] #letterPage {
-  background:
-    radial-gradient(circle at 15% 15%,#ffffff13 0 2px,transparent 3px),
-    radial-gradient(circle at 85% 45%,#ffffff13 0 2px,transparent 3px),
-    linear-gradient(140deg,#62584e,#303c39 75%);
-  background-size:70px 70px,90px 90px,auto;
-}
-
-body[data-theme="chloe"] .page-intro h2,
-body[data-theme="jam"] .page-intro h2 {
-  font-family:'Cormorant Garamond',serif;
-  font-style:italic;
-}
-
-body[data-theme="chloe"] .letter-paper { border-top:7px solid #a99b85; }
-
-/* THEME: LEAL - GOKAIGER */
-
-body[data-theme="gokaier"] #letterPage,
-body[data-theme="gokaiger"] #letterPage {
-  background:
-    linear-gradient(130deg,#542b37,#192238 65%,#101927);
-}
-
-body[data-theme="gokaiger"] .page-intro h2 {
+body[data-theme="leal"] .page-heading h2 {
   font-family:'Space Mono',monospace;
   letter-spacing:-3px;
 }
 
-body[data-theme="gokaiger"] .letter-paper { border-top:7px solid #a64c56; }
-
-/* THEME: VIO - WYATT RUSSELL */
-
-body[data-theme="wyatt"] #letterPage {
-  background:
-    radial-gradient(ellipse at 50% 10%,#716047,#26251f 75%);
+body[data-theme="leal"] .letter-paper {
+  border-top:8px solid #a34b55;
+  border-bottom:2px solid #c5a66c;
 }
 
-body[data-theme="wyatt"] .page-intro h2 {
+body[data-theme="leal"] .page-footer {color:#e4c18d}
+
+/* ==================================
+   VIO - VINTAGE CINEMA
+================================== */
+
+body[data-theme="vio"] #letterPage {
+  background:
+    radial-gradient(ellipse at 50% 10%,#796748,#302b24 80%);
+}
+
+body[data-theme="vio"] .page-heading {
+  max-width:650px;
+  margin:0 auto 35px;
+  padding:35px 20px;
+  border-top:1px solid #d6bb8055;
+  border-bottom:1px solid #d6bb8055;
+}
+
+body[data-theme="vio"] .page-heading h2 {
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:clamp(55px,9vw,90px);
+}
+
+body[data-theme="vio"] .letter-paper {
+  background:#e9dfcb;
+  border-radius:2px;
+  box-shadow:0 20px 80px #0008;
+}
+
+body[data-theme="vio"] .letter-content {font-size:21px}
+
+/* ==================================
+   JAM - BLACK CAT
+================================== */
+
+body[data-theme="jam"] #letterPage {
+  background:
+    radial-gradient(ellipse at 85% 15%,#81718255,transparent 35%),
+    linear-gradient(145deg,#37333d,#252d2b);
+}
+
+body[data-theme="jam"] .page-heading {
+  text-align:left;
+  padding-left:12%;
+}
+
+body[data-theme="jam"] .page-heading h2 {
   font-family:'Cormorant Garamond',serif;
   font-style:italic;
 }
 
-body[data-theme="wyatt"] .letter-paper { border-top:7px solid #aa8a56; }
-
-/* THEME: JAM - CATS */
-
-body[data-theme="jam"] #letterPage {
-  background:
-    radial-gradient(circle at 80% 20%,#b8a7a02a,transparent 25%),
-    linear-gradient(150deg,#4a4449,#252c2b 75%);
+body[data-theme="jam"] .letter-paper {
+  border-radius:18px 18px 4px 4px;
+  background:#f1e9df;
+  border-top:6px solid #938397;
 }
 
-body[data-theme="jam"] .letter-paper { border-top:7px solid #93808e; }
+body[data-theme="jam"] .page-footer {color:#d4bfd7}
 
-/* THEME: JILIANNE - BUCKY / HAYMITCH */
+/* ==================================
+   JILIANNE - WINTER / SOLDIER
+================================== */
 
-body[data-theme="winter"] #letterPage {
+body[data-theme="jilianne"] #letterPage {
   background:
-    radial-gradient(ellipse at 50% 0%,#52657a,#1a2631 75%);
+    linear-gradient(130deg,#34495c,#192b3a 55%,#17212c);
 }
 
-body[data-theme="winter"] .page-intro h2 {
+body[data-theme="jilianne"] .page-heading {
+  text-align:left;
+  max-width:690px;
+  margin-left:auto;
+  margin-right:auto;
+  padding-left:35px;
+  border-left:3px solid #8ca6bb;
+}
+
+body[data-theme="jilianne"] .page-heading h2 {
   font-family:'Cormorant Garamond',serif;
-  letter-spacing:1px;
+  letter-spacing:3px;
 }
 
-body[data-theme="winter"] .letter-paper { border-top:7px solid #637c91; }
+body[data-theme="jilianne"] .letter-paper {
+  border-left:5px solid #8299a9;
+  background:#f0eee6;
+}
 
-/* THEME: YOHAN - CYBERPUNK */
+body[data-theme="jilianne"] .page-footer {color:#c4d9e8}
 
-body[data-theme="cyberpunk"] #letterPage {
+/* ==================================
+   YOHAN - CYBERPUNK EDGERUNNERS
+================================== */
+
+body[data-theme="yohan"] #letterPage {
   background:
-    linear-gradient(120deg,#211c40,#171a31 50%,#252047);
+    linear-gradient(90deg,#ffffff05 1px,transparent 1px),
+    linear-gradient(#ffffff05 1px,transparent 1px),
+    radial-gradient(ellipse at top,#57366e,#1c1b32 70%);
+  background-size:45px 45px;
 }
 
-body[data-theme="cyberpunk"] .page-intro h2 {
+body[data-theme="yohan"] .page-heading h2 {
   font-family:'Space Mono',monospace;
   text-transform:uppercase;
-  color:#f1c9f2;
-  text-shadow:0 0 8px #ce76f5,0 0 25px #a452c9;
+  color:#f3d7fa;
+  text-shadow:0 0 8px #da79ff,0 0 30px #a74dc9;
 }
 
-body[data-theme="cyberpunk"] .page-intro .eyebrow { color:#e59be8; }
+body[data-theme="yohan"] .page-heading p {color:#e3b9ed}
 
-body[data-theme="cyberpunk"] .letter-paper {
-  border-top:7px solid #a75bce;
-  box-shadow:0 0 35px #a75bce22,0 25px 80px #0005;
+body[data-theme="yohan"] .letter-paper {
+  border-top:7px solid #a65bd2;
+  box-shadow:0 0 40px #b557d833,0 25px 80px #0005;
 }
 
-/* THEME BANNERS */
-
-.theme-banner {
-  max-width:350px;
-  margin:0 auto 25px;
-  padding:10px;
-  border-top:1px solid #ffffff33;
-  border-bottom:1px solid #ffffff33;
-  text-align:center;
-  font-size:9px;
-  letter-spacing:2px;
-  color:#e5d4ac;
-  text-transform:uppercase;
+body[data-theme="yohan"] .page-footer {
+  color:#e7b6f7;
+  text-shadow:0 0 12px #c56ae6;
 }
 
-/* ANIMAL AND FLOWER DRAWINGS */
+/* MOBILE */
 
-.flower-svg {
-  overflow:visible;
+@media(max-width:550px) {
+  .hero {padding-top:50px}
+  .tree-area {transform:scale(.88);transform-origin:top center;margin-bottom:-60px}
+  .gift-area {margin-top:-70px}
+  .gift {width:90px;height:115px}
+  .gift-box {transform:scale(.85)}
+  .gift-tag {font-size:14px;min-width:78px}
+  .gifts {gap:12px 8px}
+  .page-nav {padding:0 12px}
+  .page-logo {font-size:11px}
+  .page-main {margin-top:35px}
+  .page-heading h2 {font-size:48px}
+  .identity {gap:20px}
+  .letter-content {font-size:18px}
+  .page-heading {text-align:center!important;padding:25px 15px!important}
+  .flower-display {margin:0 auto 15px!important}
 }
 
-@media(min-width:700px) {
-  .friend-grid { grid-template-columns:repeat(3,1fr); }
-}
-
-@media(max-width:480px) {
-  .topbar { padding:0 17px; }
-  .brand { font-size:14px; }
-  .top-right { gap:8px; }
-  .hero { padding-top:65px; }
-  .collection { padding:55px 15px; }
-  .friend-grid { gap:9px; }
-  .friend-card { padding:16px 12px;min-height:120px; }
-  .card-name { font-size:21px; }
-  .card-flower { width:42px;height:42px;right:8px; }
-  .page-content { margin-top:45px; }
-  .page-topbar { padding:0 15px; }
-  .paper-message { font-size:18px; }
-  .identity { gap:17px; }
+@media(prefers-reduced-motion:reduce) {
+  *,*::before,*::after {
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    scroll-behavior:auto!important;
+  }
 }
 </style>
 </head>
 
 <body data-theme="christmas">
 
-<div class="noise"></div>
-
-<!-- HOME -->
+<!-- HOMEPAGE -->
 
 <section id="home">
 
   <nav class="topbar">
-    <div class="brand">THE <span>DECEMBER</span> COLLECTION</div>
-    <div class="top-right">
-      <button class="audio-button" id="audioToggle" onclick="toggleAudio()">
-        SOUND OFF
-      </button>
-    </div>
+    <div class="brand">A CHRISTMAS <span>GIFT</span></div>
+    <div class="year">DECEMBER 2026</div>
   </nav>
 
   <header class="hero">
+    <div class="eyebrow">A little something, made with love</div>
 
-    <div class="eyebrow">A Christmas gift · 2026</div>
+    <h1>Wrapped in <em>gratitude.</em></h1>
 
-    <h1>For the people<br>who make life <em>warmer.</em></h1>
-
-    <div class="gold-line"></div>
-
-    <p class="hero-description">
-      Ten people. Ten stories. Ten reasons to be grateful.
-      This little corner of the internet is dedicated to the
-      people who have made my life a little more beautiful.
+    <p>
+      Underneath this tree are ten little gifts.
+      Each one holds a letter for someone who made
+      my life a little more special.
     </p>
-
-    <div class="tree-stage">
-      <div class="tree-star"></div>
-      <div class="tree-layer layer-one"></div>
-      <div class="tree-layer layer-two"></div>
-      <div class="tree-layer layer-three"></div>
-      <div class="tree-garland"></div>
-      <div class="tree-garland second"></div>
-      <div class="tree-trunk"></div>
-      <div class="tree-ground"></div>
-
-      <span class="tree-decoration" style="top:77px;left:104px"></span>
-      <span class="tree-decoration red" style="top:116px;left:68px"></span>
-      <span class="tree-decoration white" style="top:132px;left:145px"></span>
-      <span class="tree-decoration" style="top:167px;left:96px"></span>
-      <span class="tree-decoration red" style="top:187px;left:43px"></span>
-      <span class="tree-decoration white" style="top:201px;left:161px"></span>
-      <span class="tree-decoration" style="top:224px;left:110px"></span>
-    </div>
-
-    <div class="hero-caption">"The best gifts are the people we get to keep."</div>
-
   </header>
 
-  <main class="collection">
+  <div class="tree-area">
 
-    <div class="collection-header">
-      <div class="eyebrow">A little something for everyone</div>
-      <h2>The people I cherish.</h2>
-      <div class="gold-line"></div>
-      <p>
-        Find your name, open your letter, and take a little piece
-        of my appreciation with you.
-      </p>
+    <div class="tree-glow"></div>
+
+    <div class="tree">
+
+      <div class="tree-star"></div>
+
+      <div class="branch b1"></div>
+      <div class="branch b2"></div>
+      <div class="branch b3"></div>
+      <div class="branch b4"></div>
+
+      <div class="tree-center"></div>
+
+      <div class="light-string one"></div>
+      <div class="light-string two"></div>
+      <div class="light-string three"></div>
+
+      <div class="trunk"></div>
+
+      <!-- GOLD ORNAMENTS -->
+      <span class="ornament" style="top:85px;left:154px"></span>
+      <span class="ornament red" style="top:128px;left:105px"></span>
+      <span class="ornament silver" style="top:144px;left:207px"></span>
+      <span class="ornament blue" style="top:180px;left:140px"></span>
+      <span class="ornament red" style="top:200px;left:245px"></span>
+      <span class="ornament" style="top:235px;left:75px"></span>
+      <span class="ornament silver" style="top:250px;left:180px"></span>
+      <span class="ornament red" style="top:284px;left:125px"></span>
+      <span class="ornament blue" style="top:298px;left:225px"></span>
+      <span class="ornament" style="top:325px;left:160px"></span>
+
+      <!-- LIGHTS -->
+      <span class="tiny-light" style="top:85px;left:125px"></span>
+      <span class="tiny-light" style="top:115px;left:183px"></span>
+      <span class="tiny-light" style="top:155px;left:75px"></span>
+      <span class="tiny-light" style="top:172px;left:242px"></span>
+      <span class="tiny-light" style="top:210px;left:110px"></span>
+      <span class="tiny-light" style="top:240px;left:270px"></span>
+      <span class="tiny-light" style="top:270px;left:55px"></span>
+      <span class="tiny-light" style="top:300px;left:190px"></span>
+      <span class="tiny-light" style="top:330px;left:100px"></span>
+      <span class="tiny-light" style="top:350px;left:245px"></span>
+
     </div>
 
-    <div class="friend-grid" id="friendGrid"></div>
+    <div class="snow-ground"></div>
 
-  </main>
+  </div>
+
+  <!-- GIFTS ARE CREATED WITH JAVASCRIPT -->
+
+  <div class="gift-area">
+
+    <div class="gift-instruction">
+      Choose your present. There's a letter inside.
+    </div>
+
+    <div class="gifts" id="gifts"></div>
+
+  </div>
 
   <footer class="home-footer">
-    Made with love, for the people who made this year special.
+    Some of the best gifts aren't things.
+    They're the people we get to keep.
     <br><br>
-    December, 2026 · A little gift from S.
+    With love, from S.
   </footer>
 
 </section>
 
-<!-- LETTER PAGE -->
+
+<!-- INDIVIDUAL LETTER PAGE -->
 
 <section id="letterPage">
 
-  <nav class="page-topbar">
-    <button class="back-button" onclick="goHome()">← BACK TO THE COLLECTION</button>
-    <div class="page-brand">A LETTER FOR YOU</div>
+  <nav class="page-nav">
+    <button class="back" onclick="goHome()">← BACK TO THE TREE</button>
+    <div class="page-logo">A LETTER FOR YOU</div>
   </nav>
 
-  <div class="decor decor-line decor-left"></div>
-  <div class="decor decor-line decor-right"></div>
+  <main class="page-main">
 
-  <div class="corner tl"></div>
-  <div class="corner tr"></div>
-  <div class="corner bl"></div>
-  <div class="corner br"></div>
+    <header class="page-heading">
 
-  <main class="page-content">
+      <div class="flower-display" id="flowerDisplay"></div>
 
-    <header class="page-intro">
+      <h2 id="friendName"></h2>
 
-      <div class="page-flower" id="pageFlower"></div>
-
-      <div class="eyebrow" id="pageEyebrow">A PERSONAL LETTER</div>
-
-      <h2 id="pageName"></h2>
-
-      <p id="pageSubtitle"></p>
+      <p id="friendSubtitle"></p>
 
     </header>
-
-    <div class="theme-banner" id="themeBanner"></div>
 
     <div class="identity">
 
       <div class="identity-item">
-        <span class="label">A little flower</span>
-        <div id="flowerName"></div>
+        <span class="identity-label">Your flower</span>
+        <strong id="friendFlower"></strong>
       </div>
 
       <div class="identity-item">
-        <span class="label">A little animal</span>
-        <div id="animalArt" class="animal-art"></div>
-        <strong id="animalName"></strong>
+        <span class="identity-label">Your animal</span>
+        <div class="animal-display" id="animalDisplay"></div>
+        <strong id="friendAnimal"></strong>
       </div>
 
     </div>
 
     <article class="letter-paper">
 
-      <div class="paper-top">✦ &nbsp; WITH LOVE &nbsp; ✦</div>
+      <div class="paper-decoration">✦ &nbsp; WITH LOVE &nbsp; ✦</div>
 
-      <div class="paper-message" id="letterMessage"></div>
+      <div class="letter-content" id="letterContent"></div>
 
-      <div class="paper-signoff">
+      <div class="signature">
         With appreciation,
         <strong>-from S</strong>
       </div>
 
     </article>
 
-    <div class="page-bottom">
+    <div class="page-footer">
       You are appreciated. Always.
     </div>
 
@@ -964,191 +1169,177 @@ body[data-theme="cyberpunk"] .letter-paper {
 
 </section>
 
+
 <script>
 
-/* SVG FLOWERS */
+/* ==================================
+   FLOWER ILLUSTRATIONS
+================================== */
 
 const flowerColors = {
-  Jai: "#e7b94f",
-  Kirkzen: "#f0d68c",
-  Pearl: "#d987a0",
-  Gavin: "#e47c65",
-  Chloe: "#e9a5bd",
-  Leal: "#b94e59",
-  Vio: "#e9b94d",
-  Jam: "#a88bbd",
-  Jilianne: "#f1e8d3",
-  Yohan: "#c95b70"
+  Jai:"#e6bb52",
+  Kirkzen:"#f0d78c",
+  Pearl:"#d98fa5",
+  Gavin:"#e47c65",
+  Chloe:"#e8a8bc",
+  Leal:"#b94f59",
+  Vio:"#e9bb4f",
+  Jam:"#aa91c0",
+  Jilianne:"#eee5d3",
+  Yohan:"#c65c70"
 };
 
 function flowerSVG(name) {
+
   const color = flowerColors[name] || "#d9bd83";
 
-  let petals = "";
+  let petals="";
 
-  for (let i=0;i<8;i++) {
-    petals += `
-      <ellipse
-        cx="50" cy="25" rx="11" ry="23"
+  for(let i=0;i<8;i++) {
+    petals+=`
+      <ellipse cx="50" cy="25" rx="11" ry="23"
         fill="${color}"
-        opacity=".9"
-        transform="rotate(${i*45} 50 50)"
-      />
+        transform="rotate(${i*45} 50 50)"/>
     `;
   }
 
   return `
-  <svg class="flower-svg" viewBox="0 0 100 120"
-       xmlns="http://www.w3.org/2000/svg">
-
-    <path d="M50 54 Q48 85 50 115"
-          stroke="#63865c" stroke-width="3" fill="none"/>
-
-    <path d="M50 89 Q22 65 20 91 Q36 101 50 89"
-          fill="#63865c"/>
-
-    <path d="M50 98 Q76 71 82 96 Q68 109 50 98"
-          fill="#78976a"/>
-
+  <svg viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
+    <path d="M50 55 Q48 88 50 115"
+      stroke="#65845c" stroke-width="3" fill="none"/>
+    <path d="M50 90 Q21 68 20 93 Q36 104 50 90"
+      fill="#65845c"/>
+    <path d="M50 99 Q76 73 82 96 Q67 111 50 99"
+      fill="#78996c"/>
     ${petals}
-
-    <circle cx="50" cy="50" r="11" fill="#d5aa58"/>
-    <circle cx="47" cy="47" r="3" fill="#f6e7b7"/>
-
+    <circle cx="50" cy="50" r="11" fill="#d6ac60"/>
+    <circle cx="47" cy="47" r="3" fill="#f9eac0"/>
   </svg>`;
 }
 
-/* ANIMAL LINE ART */
 
-const animals = {
+/* ==================================
+   ANIMAL ILLUSTRATIONS
+================================== */
 
-  "Golden Retriever": `
-  <svg viewBox="0 0 130 70" fill="none" stroke="#d9bd83"
-       stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M20 43 Q18 20 40 22 Q53 8 76 23 Q103 19 108 40
-    Q111 55 91 55 L34 55 Q18 54 20 43Z"/>
-    <path d="M36 24 Q23 10 18 29 L27 40"/>
-    <path d="M77 26 Q94 8 99 29 L91 39"/>
-    <path d="M37 55 L34 66 M82 55 L85 66"/>
-    <circle cx="91" cy="37" r="2" fill="#d9bd83"/>
-    <path d="M102 43 Q118 33 117 21"/>
-  </svg>`,
+const animalSVG = {
 
-  "Duck": `
-  <svg viewBox="0 0 130 70" fill="none" stroke="#e4d18d"
-       stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M26 48 Q26 28 50 30 Q63 10 80 24
-    Q91 29 86 39 Q108 35 113 43 L99 48
-    Q91 62 57 59 Q31 59 26 48Z"/>
-    <path d="M42 37 Q60 27 76 40 Q62 51 42 47Z"/>
-    <circle cx="79" cy="27" r="2" fill="#e4d18d"/>
-    <path d="M84 34 L102 36 L87 41"/>
-    <path d="M49 58 L47 66 M73 59 L75 66"/>
-  </svg>`,
+"Golden Retriever":`
+<svg viewBox="0 0 130 70" fill="none" stroke="#b28b55"
+stroke-width="2.2" stroke-linecap="round">
+<path d="M20 43 Q18 20 40 22 Q53 8 76 23 Q103 19 108 40 Q111 55 91 55 L34 55 Q18 54 20 43Z"/>
+<path d="M36 24 Q23 10 18 29 L27 40"/>
+<path d="M77 26 Q94 8 99 29 L91 39"/>
+<path d="M37 55 L34 66 M82 55 L85 66"/>
+<circle cx="91" cy="37" r="2" fill="#b28b55"/>
+<path d="M102 43 Q118 33 117 21"/>
+</svg>`,
 
-  "Swan": `
-  <svg viewBox="0 0 130 70" fill="none" stroke="#e6d5ba"
-       stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M16 49 Q40 20 73 40 Q92 51 110 45
-    Q90 65 48 57 Q26 56 16 49Z"/>
-    <path d="M60 43 Q82 33 77 18 Q73 6 88 8
-    Q97 10 91 17"/>
-    <path d="M91 13 L105 16 L92 19"/>
-    <path d="M42 47 Q56 31 76 45"/>
-  </svg>`,
+"Duck":`
+<svg viewBox="0 0 130 70" fill="none" stroke="#b18e4e"
+stroke-width="2.4" stroke-linecap="round">
+<path d="M26 48 Q26 28 50 30 Q63 10 80 24 Q91 29 86 39 Q108 35 113 43 L99 48 Q91 62 57 59 Q31 59 26 48Z"/>
+<path d="M42 37 Q60 27 76 40 Q62 51 42 47Z"/>
+<circle cx="79" cy="27" r="2" fill="#b18e4e"/>
+<path d="M84 34 L102 36 L87 41"/>
+<path d="M49 58 L47 66 M73 59 L75 66"/>
+</svg>`,
 
-  "Fox": `
-  <svg viewBox="0 0 130 70" fill="none" stroke="#e1aa7a"
-       stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M21 38 L30 12 L49 26 Q66 14 88 27
-    L107 18 L101 43 Q87 58 53 56 Q29 55 21 38Z"/>
-    <path d="M30 12 L43 29 M107 18 L94 31"/>
-    <path d="M46 39 Q65 51 87 39"/>
-    <circle cx="49" cy="34" r="2" fill="#e1aa7a"/>
-    <circle cx="85" cy="34" r="2" fill="#e1aa7a"/>
-    <path d="M21 39 L8 45 L23 49"/>
-  </svg>`,
+"Swan":`
+<svg viewBox="0 0 130 70" fill="none" stroke="#b8a78e"
+stroke-width="2.2" stroke-linecap="round">
+<path d="M16 49 Q40 20 73 40 Q92 51 110 45 Q90 65 48 57 Q26 56 16 49Z"/>
+<path d="M60 43 Q82 33 77 18 Q73 6 88 8 Q97 10 91 17"/>
+<path d="M91 13 L105 16 L92 19"/>
+<path d="M42 47 Q56 31 76 45"/>
+</svg>`,
 
-  "Cat": `
-  <svg viewBox="0 0 130 70" fill="none" stroke="#d4c4ad"
-       stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M26 57 L26 24 L45 37 Q63 26 83 37
-    L103 24 L103 57 Q68 69 26 57Z"/>
-    <path d="M26 24 L45 37 M103 24 L83 37"/>
-    <path d="M40 48 L48 49 M81 49 L89 48"/>
-    <path d="M64 51 L68 51 L66 54Z"/>
-    <path d="M65 55 L52 58 M67 55 L80 58"/>
-    <path d="M103 57 Q121 56 119 37"/>
-  </svg>`,
+"Fox":`
+<svg viewBox="0 0 130 70" fill="none" stroke="#b97d54"
+stroke-width="2.2" stroke-linecap="round">
+<path d="M21 38 L30 12 L49 26 Q66 14 88 27 L107 18 L101 43 Q87 58 53 56 Q29 55 21 38Z"/>
+<path d="M30 12 L43 29 M107 18 L94 31"/>
+<path d="M46 39 Q65 51 87 39"/>
+<circle cx="49" cy="34" r="2" fill="#b97d54"/>
+<circle cx="85" cy="34" r="2" fill="#b97d54"/>
+</svg>`,
 
-  "Wolf": `
-  <svg viewBox="0 0 130 70" fill="none" stroke="#d9bd83"
-       stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M22 51 L26 25 L44 37 L65 20 L88 31
-    L110 27 L101 51 L75 61 L42 57Z"/>
-    <path d="M26 25 L42 40 M65 20 L70 38"/>
-    <path d="M87 31 L104 34"/>
-    <circle cx="91" cy="40" r="2" fill="#d9bd83"/>
-    <path d="M48 57 L45 66 M80 58 L83 66"/>
-  </svg>`,
+"Cat":`
+<svg viewBox="0 0 130 70" fill="none" stroke="#9e907d"
+stroke-width="2.2" stroke-linecap="round">
+<path d="M26 57 L26 24 L45 37 Q63 26 83 37 L103 24 L103 57 Q68 69 26 57Z"/>
+<path d="M26 24 L45 37 M103 24 L83 37"/>
+<path d="M40 48 L48 49 M81 49 L89 48"/>
+<path d="M64 51 L68 51 L66 54Z"/>
+<path d="M65 55 L52 58 M67 55 L80 58"/>
+<path d="M103 57 Q121 56 119 37"/>
+</svg>`,
 
-  "Dolphin": `
-  <svg viewBox="0 0 130 70" fill="none" stroke="#b8d7d6"
-       stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M12 40 Q42 10 84 30 Q101 39 117 24
-    Q109 45 88 50 Q53 65 25 47 L12 40Z"/>
-    <path d="M65 29 L74 12 L84 30"/>
-    <path d="M55 49 L49 63 L73 52"/>
-    <circle cx="96" cy="35" r="2" fill="#b8d7d6"/>
-  </svg>`,
+"Wolf":`
+<svg viewBox="0 0 130 70" fill="none" stroke="#a68e6d"
+stroke-width="2.2" stroke-linecap="round">
+<path d="M22 51 L26 25 L44 37 L65 20 L88 31 L110 27 L101 51 L75 61 L42 57Z"/>
+<path d="M26 25 L42 40 M65 20 L70 38"/>
+<circle cx="91" cy="40" r="2" fill="#a68e6d"/>
+<path d="M48 57 L45 66 M80 58 L83 66"/>
+</svg>`,
 
-  "Black Cat": `
-  <svg viewBox="0 0 130 70" fill="none" stroke="#d0bdc9"
-       stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M25 57 L25 19 L47 36 Q65 23 84 36
-    L106 19 L106 57 Q65 70 25 57Z"/>
-    <path d="M25 19 L47 36 M106 19 L84 36"/>
-    <path d="M45 47 L51 47 M79 47 L85 47"/>
-    <path d="M63 50 L68 50 L65 54Z"/>
-    <path d="M65 55 L53 59 M67 55 L80 59"/>
-    <path d="M106 55 Q122 43 119 27"/>
-  </svg>`,
+"Dolphin":`
+<svg viewBox="0 0 130 70" fill="none" stroke="#8baeb5"
+stroke-width="2.2" stroke-linecap="round">
+<path d="M12 40 Q42 10 84 30 Q101 39 117 24 Q109 45 88 50 Q53 65 25 47 L12 40Z"/>
+<path d="M65 29 L74 12 L84 30"/>
+<path d="M55 49 L49 63 L73 52"/>
+<circle cx="96" cy="35" r="2" fill="#8baeb5"/>
+</svg>`,
 
-  "Owl": `
-  <svg viewBox="0 0 130 70" fill="none" stroke="#e2d8c4"
-       stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M22 59 L29 15 L48 30 Q64 20 82 30
-    L101 15 L108 59 Q64 70 22 59Z"/>
-    <circle cx="48" cy="41" r="12"/>
-    <circle cx="82" cy="41" r="12"/>
-    <circle cx="48" cy="41" r="3" fill="#e2d8c4"/>
-    <circle cx="82" cy="41" r="3" fill="#e2d8c4"/>
-    <path d="M62 49 L65 56 L69 49"/>
-  </svg>`,
+"Black Cat":`
+<svg viewBox="0 0 130 70" fill="none" stroke="#89758d"
+stroke-width="2.2" stroke-linecap="round">
+<path d="M25 57 L25 19 L47 36 Q65 23 84 36 L106 19 L106 57 Q65 70 25 57Z"/>
+<path d="M25 19 L47 36 M106 19 L84 36"/>
+<path d="M45 47 L51 47 M79 47 L85 47"/>
+<path d="M63 50 L68 50 L65 54Z"/>
+<path d="M65 55 L53 59 M67 55 L80 59"/>
+<path d="M106 55 Q122 43 119 27"/>
+</svg>`,
 
-  "Deer": `
-  <svg viewBox="0 0 130 70" fill="none" stroke="#d9bd83"
-       stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M37 56 Q35 37 53 36 Q64 20 82 37
-    Q101 34 105 49 L93 59 L45 59Z"/>
-    <path d="M65 35 L55 15 L43 7 M55 15 L60 4"/>
-    <path d="M83 36 L93 15 L106 7 M93 15 L88 4"/>
-    <circle cx="83" cy="42" r="2" fill="#d9bd83"/>
-  </svg>`
+"Owl":`
+<svg viewBox="0 0 130 70" fill="none" stroke="#9e937e"
+stroke-width="2.2" stroke-linecap="round">
+<path d="M22 59 L29 15 L48 30 Q64 20 82 30 L101 15 L108 59 Q64 70 22 59Z"/>
+<circle cx="48" cy="41" r="12"/>
+<circle cx="82" cy="41" r="12"/>
+<circle cx="48" cy="41" r="3" fill="#9e937e"/>
+<circle cx="82" cy="41" r="3" fill="#9e937e"/>
+<path d="M62 49 L65 56 L69 49"/>
+</svg>`,
+
+"Deer":`
+<svg viewBox="0 0 130 70" fill="none" stroke="#b18e61"
+stroke-width="2.2" stroke-linecap="round">
+<path d="M37 56 Q35 37 53 36 Q64 20 82 37 Q101 34 105 49 L93 59 L45 59Z"/>
+<path d="M65 35 L55 15 L43 7 M55 15 L60 4"/>
+<path d="M83 36 L93 15 L106 7 M93 15 L88 4"/>
+<circle cx="83" cy="42" r="2" fill="#b18e61"/>
+</svg>`
 };
 
-/* FRIENDS AND LETTERS */
+
+/* ==================================
+   ALL TEN FRIENDS
+================================== */
 
 const friends = [
 
 {
 name:"Jai",
+theme:"jai",
+color:"#a83e46",
+ribbon:"#e0c58a",
 flower:"Sunflower",
 animal:"Golden Retriever",
-subtitle:"My shoulder to lean on.",
-theme:"UNSTABLE SMP / FORMULA 1",
-style:"racing",
-description:"For the person who stays through every storm.",
+subtitle:"My shoulder to cry on.",
 message:`I honestly don't think you realize how much I appreciate having you in my life. You have become one of those people I know I can turn to when everything feels too heavy. Thank you for being my shoulder to cry on, for letting me express what I feel, and for making me feel like I don't have to carry every difficult thing by myself.
 
 There are moments when I don't even know how to explain what's going on in my head. Sometimes I just need someone who will listen, someone who won't make me feel like my emotions are too much, and someone who will stay even when I don't have the right words. Thank you for being that person.
@@ -1166,12 +1357,12 @@ And no matter how chaotic life gets, I hope you never forget how appreciated you
 
 {
 name:"Kirkzen",
+theme:"kirkzen",
+color:"#466b43",
+ribbon:"#d5c48d",
 flower:"Daisy",
 animal:"Duck",
 subtitle:"My favorite source of terrible jokes.",
-theme:"MINECRAFT ARG",
-style:"minecraft",
-description:"For the person who can make me laugh on any day.",
 message:`One thing I genuinely appreciate about you is how effortlessly you can make me laugh. You have this way of making even an ordinary day feel a little less ordinary, and sometimes all it takes is one of your corny jokes to make my mood completely change.
 
 I don't think you understand how valuable that is. There are days when everything feels repetitive, stressful, or just plain exhausting. Then somehow, you show up with the most unserious joke imaginable, and suddenly things don't feel so bad anymore.
@@ -1191,12 +1382,12 @@ Thank you for being you. I'm genuinely glad I get to have you as a friend.`
 
 {
 name:"Pearl",
+theme:"pearl",
+color:"#8e3449",
+ribbon:"#d7b8bd",
 flower:"Tulip",
 animal:"Swan",
 subtitle:"A gentle presence I am thankful for.",
-theme:"ADA WONG",
-style:"ada",
-description:"For the person who always makes time to listen.",
 message:`I want you to know how thankful I am to have you in my life. You're one of those people whose presence makes a difference even without doing anything extraordinary. Thank you for always listening to me, for being there when I need someone, and for making me feel that what I have to say matters.
 
 I appreciate how you give people space to talk and how you make them feel heard. It's something I don't think everyone realizes is important. Sometimes people don't need immediate solutions or advice. Sometimes they just need someone who is willing to listen, and I'm lucky to have someone like you.
@@ -1214,13 +1405,13 @@ I'm very grateful for you, Pearl. Never doubt that you have a special place in m
 
 {
 name:"Gavin",
+theme:"gavin",
+color:"#557a3c",
+ribbon:"#d4c18b",
 flower:"Hibiscus",
 animal:"Fox",
 subtitle:"Our resident chaos creator.",
-theme:"MINECRAFT",
-style:"gavin",
-description:"For the person who never runs out of ways to annoy me.",
-message:`I think one of the funniest things about our friendship is how you always manage to make me laugh, even when you're being incredibly annoying on purpose. Your ragebaiting deserves its own award, honestly. Sometimes I genuinely cannot tell whether you're being serious or whether your only goal is to see how long it takes before I lose my patience.
+message:`I think one of the funniest things about our friendship is how you always manage to make me laugh, even when you're being incredibly annoying on purpose. Your ragebaiting deserves its own award, honestly. Sometimes I genuinely cannot tell whether you're being serious or whether your only goal in life is to see how long it takes before I lose my patience.
 
 But jokes aside, I really do appreciate you.
 
@@ -1241,12 +1432,12 @@ Keep being you, Gavin. The world is already chaotic, but somehow you're making i
 
 {
 name:"Chloe",
+theme:"chloe",
+color:"#a99a86",
+ribbon:"#e5d6c1",
 flower:"Cherry Blossom",
 animal:"Cat",
 subtitle:"A quiet friendship that means so much.",
-theme:"COZY CATS",
-style:"chloe",
-description:"For someone whose presence I will always appreciate.",
 message:`I know you're a quiet person, and maybe we don't always have the loudest or most eventful conversations, but I want you to know that you are genuinely important to me.
 
 I think sometimes people underestimate quiet friendships. They assume that a friendship has to be full of constant conversations, jokes, or attention to be meaningful. But I don't think that's true at all. You have shown me that someone can be a very important part of my life simply by being themselves.
@@ -1266,12 +1457,12 @@ You may be quiet, Chloe, but your place in my life is anything but small.`
 
 {
 name:"Leal",
+theme:"leal",
+color:"#873c49",
+ribbon:"#d8c18a",
 flower:"Red Rose",
 animal:"Wolf",
 subtitle:"Someone I know I can count on.",
-theme:"KAIZOKU SENTAI GOKAIGER",
-style:"gokaiger",
-description:"For someone whose reliability means everything.",
 message:`I just want to take a moment to tell you how much I appreciate having you as a friend. You're someone I feel I can count on, and that's something I never want to take for granted.
 
 It's not always easy to find people who make you feel like you have someone on your side. Someone you can trust, someone who will be there when you need them, and someone whose presence makes difficult situations feel a little more manageable.
@@ -1293,12 +1484,12 @@ I'm glad I get to call you my friend, Leal.`
 
 {
 name:"Vio",
+theme:"vio",
+color:"#786343",
+ribbon:"#e5c68a",
 flower:"Sunflower",
 animal:"Dolphin",
 subtitle:"The happy pill of our little group.",
-theme:"WYATT RUSSELL INSPIRED",
-style:"wyatt",
-description:"For the friend who always brings laughter.",
 message:`It's honestly nice having someone like you around, especially because you have this ability to make people laugh without even trying too hard. You're one of those people who bring a certain kind of happiness into a group, and I think that's something worth appreciating.
 
 Even though we've known each other for a while, I still appreciate the fact that we get to share moments, jokes, and memories. There's something special about old friendships. You already have memories to look back on, familiar humor to share, and a history that makes even the simplest interactions feel meaningful.
@@ -1320,12 +1511,12 @@ I'm glad you're here, Vio.`
 
 {
 name:"Jam",
+theme:"jam",
+color:"#554b5d",
+ribbon:"#c4a7c5",
 flower:"Lavender",
 animal:"Black Cat",
 subtitle:"My sister by heart.",
-theme:"COZY CATS",
-style:"jam",
-description:"For the person I trust with my secrets.",
 message:`I don't think I could ever fully explain how much you mean to me, but I hope this letter can give you at least a little idea.
 
 You're not just someone I consider a friend. You're someone I genuinely consider a sister. Someone I can trust with the things I don't tell everyone, someone I can share my thoughts with, and someone I feel comfortable being myself around.
@@ -1349,12 +1540,12 @@ Thank you for being my sister in all the ways that matter.`
 
 {
 name:"Jilianne",
+theme:"jilianne",
+color:"#526d82",
+ribbon:"#d8e2e6",
 flower:"White Lily",
 animal:"Owl",
-subtitle:"Quiet strength, genuine reliability.",
-theme:"BUCKY BARNES / HAYMITCH",
-style:"winter",
-description:"For the person whose actions speak louder than words.",
+subtitle:"Quiet strength and genuine reliability.",
 message:`I know you're a quiet person, and maybe you don't always express yourself through a lot of words, but I want you to know that I appreciate you so much.
 
 One of the things I value most about you is that you're someone I feel I can rely on. There's a certain kind of comfort in knowing that a person is dependable. You don't always have to make a big statement or constantly remind people that you're there. Sometimes your actions and the kind of person you are already say enough.
@@ -1378,12 +1569,12 @@ You are appreciated more than you know, Jilianne.`
 
 {
 name:"Yohan",
+theme:"yohan",
+color:"#7142a0",
+ribbon:"#d8a8ed",
 flower:"Red Camellia",
 animal:"Deer",
 subtitle:"My best friend, my familiar person.",
-theme:"CYBERPUNK: EDGERUNNERS",
-style:"cyberpunk",
-description:"For the person who knows me better than I know myself.",
 message:`Where do I even begin?
 
 I honestly think you're one of the people who knows me better than I know myself. And that's something I don't think I'll ever stop being grateful for.
@@ -1413,169 +1604,237 @@ I'm incredibly lucky to have you as my best friend.`
 
 ];
 
-/* BUILD HOMEPAGE */
 
-const grid = document.getElementById("friendGrid");
+/* ==================================
+   CREATE THE PRESENTS
+================================== */
 
-friends.forEach((friend,index) => {
+const giftContainer=document.getElementById("gifts");
 
-  const card = document.createElement("button");
-  card.className = "friend-card";
+friends.forEach((friend,index)=>{
 
-  card.innerHTML = `
-    <div class="card-number">LETTER NO. ${String(index+1).padStart(2,"0")}</div>
-    <div class="card-name">${friend.name}</div>
-    <div class="card-description">${friend.description}</div>
-    <div class="open-label">OPEN LETTER ↗</div>
-    <div class="card-flower">${flowerSVG(friend.name)}</div>
+  const gift=document.createElement("button");
+
+  gift.className="gift";
+
+  gift.style.setProperty("--gift",friend.color);
+  gift.style.setProperty("--ribbon",friend.ribbon);
+  gift.style.animationDelay=(index*.08)+"s";
+
+  gift.setAttribute("aria-label","Open "+friend.name+"'s Christmas present");
+
+  gift.innerHTML=`
+    <div class="gift-box">
+      <div class="gift-ribbon-v"></div>
+      <div class="gift-ribbon-h"></div>
+      <div class="gift-bow"></div>
+    </div>
+    <div class="gift-tag">${friend.name}</div>
+    <div class="gift-hint">OPEN GIFT</div>
   `;
 
-  card.addEventListener("click",() => {
-    playSound("open");
-    openLetter(index);
+  gift.addEventListener("click",()=>{
+    playNote(660);
+    setTimeout(()=>openLetter(index),120);
   });
 
-  grid.appendChild(card);
+  giftContainer.appendChild(gift);
 
 });
 
-/* OPEN LETTER */
 
-function openLetter(index) {
+/* ==================================
+   OPEN INDIVIDUAL LETTER
+================================== */
 
-  const f = friends[index];
+function openLetter(index){
 
-  document.getElementById("home").style.display = "none";
-  document.getElementById("letterPage").style.display = "block";
+  const f=friends[index];
 
-  document.body.dataset.theme = f.style;
+  document.getElementById("home").style.display="none";
+  document.getElementById("letterPage").style.display="block";
 
-  document.getElementById("pageFlower").innerHTML =
+  document.body.dataset.theme=f.theme;
+
+  document.getElementById("friendName").textContent=f.name;
+  document.getElementById("friendSubtitle").textContent=f.subtitle;
+
+  document.getElementById("flowerDisplay").innerHTML=
     flowerSVG(f.name);
 
-  document.getElementById("pageName").textContent = f.name;
-  document.getElementById("pageSubtitle").textContent = f.subtitle;
+  document.getElementById("friendFlower").textContent=f.flower;
+  document.getElementById("friendAnimal").textContent=f.animal;
 
-  document.getElementById("pageEyebrow").textContent =
-    "A LITTLE SOMETHING FOR YOU";
+  document.getElementById("animalDisplay").innerHTML=
+    animalSVG[f.animal] || "";
 
-  document.getElementById("themeBanner").textContent =
-    f.theme;
-
-  document.getElementById("flowerName").innerHTML =
-    `<strong>${f.flower}</strong>`;
-
-  document.getElementById("animalArt").innerHTML =
-    animals[f.animal] || "";
-
-  document.getElementById("animalName").textContent =
-    f.animal;
-
-  document.getElementById("letterMessage").textContent =
-    f.message;
+  document.getElementById("letterContent").textContent=f.message;
 
   window.scrollTo({top:0,behavior:"smooth"});
 
 }
 
-/* RETURN HOME */
 
-function goHome() {
+/* ==================================
+   RETURN TO TREE
+================================== */
 
-  playSound("back");
+function goHome(){
 
-  document.getElementById("letterPage").style.display = "none";
-  document.getElementById("home").style.display = "block";
+  document.getElementById("letterPage").style.display="none";
+  document.getElementById("home").style.display="block";
 
-  document.body.dataset.theme = "christmas";
+  document.body.dataset.theme="christmas";
 
   window.scrollTo({top:0,behavior:"smooth"});
 
 }
 
-/* SNOW EFFECT */
 
-function makeSnow() {
+/* ==================================
+   FALLING SNOW
+================================== */
 
-  const snow = document.createElement("span");
+function makeSnow(){
 
-  snow.className = "snowflake";
-  snow.textContent = Math.random() > .5 ? "✧" : "❄";
+  const snow=document.createElement("span");
 
-  snow.style.left = Math.random()*100+"vw";
-  snow.style.fontSize = (Math.random()*10+7)+"px";
-  snow.style.animationDuration = (Math.random()*7+6)+"s";
+  snow.className="snowflake";
+  snow.textContent=Math.random()>.5?"❄":"✧";
+
+  snow.style.left=Math.random()*100+"vw";
+  snow.style.fontSize=(Math.random()*9+7)+"px";
+  snow.style.animationDuration=(Math.random()*7+6)+"s";
 
   document.body.appendChild(snow);
 
-  setTimeout(() => snow.remove(),14000);
+  setTimeout(()=>snow.remove(),14000);
 
 }
 
 setInterval(makeSnow,350);
 
-/* SOUND EFFECTS - WEB AUDIO */
 
-let audioEnabled = false;
-let audioContext = null;
+/* ==================================
+   AUTOMATIC BACKGROUND MUSIC
+================================== */
 
-function playSound(type) {
+/*
+Browsers commonly block audio autoplay before a user
+interacts with the page. This attempts playback on load,
+then starts the music automatically on the first click
+if autoplay was blocked.
+*/
 
-  if(!audioEnabled) return;
+let musicContext=null;
+let musicStarted=false;
+let musicTimer=null;
+let musicNodes=[];
 
-  if(!audioContext) {
-    audioContext = new (window.AudioContext || window.webkitAudioContext)();
-  }
+function startMusic(){
 
-  if(audioContext.state === "suspended") {
-    audioContext.resume();
-  }
+  if(musicStarted)return;
 
-  const oscillator = audioContext.createOscillator();
-  const gain = audioContext.createGain();
+  try{
 
-  oscillator.connect(gain);
-  gain.connect(audioContext.destination);
+    musicContext=new (window.AudioContext||window.webkitAudioContext)();
 
-  const now = audioContext.currentTime;
+    if(musicContext.state==="suspended"){
+      musicContext.resume();
+    }
 
-  if(type === "open") {
-    oscillator.type = "sine";
-    oscillator.frequency.setValueAtTime(523,now);
-    oscillator.frequency.exponentialRampToValueAtTime(784,now+.15);
-    gain.gain.setValueAtTime(.07,now);
-    gain.gain.exponentialRampToValueAtTime(.001,now+.3);
-    oscillator.start(now);
-    oscillator.stop(now+.3);
-  }
+    musicStarted=true;
 
-  if(type === "back") {
-    oscillator.type = "sine";
-    oscillator.frequency.setValueAtTime(440,now);
-    oscillator.frequency.exponentialRampToValueAtTime(330,now+.12);
-    gain.gain.setValueAtTime(.05,now);
-    gain.gain.exponentialRampToValueAtTime(.001,now+.25);
-    oscillator.start(now);
-    oscillator.stop(now+.25);
+    const melody=[
+      [261.63,0],
+      [329.63,0.6],
+      [392.00,1.2],
+      [329.63,1.8],
+      [293.66,2.4],
+      [349.23,3],
+      [392.00,3.6],
+      [523.25,4.2]
+    ];
+
+    function playMelody(){
+
+      if(!musicStarted)return;
+
+      const start=musicContext.currentTime;
+
+      melody.forEach(([frequency,offset])=>{
+
+        const osc=musicContext.createOscillator();
+        const gain=musicContext.createGain();
+
+        osc.type="sine";
+        osc.frequency.value=frequency;
+
+        osc.connect(gain);
+        gain.connect(musicContext.destination);
+
+        const time=start+offset;
+
+        gain.gain.setValueAtTime(0,time);
+        gain.gain.linearRampToValueAtTime(.025,time+.15);
+        gain.gain.exponentialRampToValueAtTime(.001,time+1.5);
+
+        osc.start(time);
+        osc.stop(time+1.6);
+
+      });
+
+    }
+
+    playMelody();
+
+    musicTimer=setInterval(playMelody,5200);
+
+  }catch(error){
+
+    console.log("Audio unavailable:",error);
+
   }
 
 }
 
-function toggleAudio() {
+// Attempt immediately
+window.addEventListener("load",()=>{
+  startMusic();
+});
 
-  audioEnabled = !audioEnabled;
+// Browser autoplay fallback
+document.addEventListener("click",()=>{
+  if(!musicStarted)startMusic();
+},{once:true});
 
-  const button = document.getElementById("audioToggle");
 
-  button.textContent = audioEnabled ? "SOUND ON" : "SOUND OFF";
+/* LITTLE PRESENT SOUND */
 
-  if(audioEnabled) {
-    if(!audioContext) {
-      audioContext = new (window.AudioContext || window.webkitAudioContext)();
-    }
-    audioContext.resume();
-    playSound("open");
-  }
+function playNote(frequency){
+
+  if(!musicContext)return;
+
+  try{
+
+    const osc=musicContext.createOscillator();
+    const gain=musicContext.createGain();
+
+    osc.type="sine";
+    osc.frequency.value=frequency;
+
+    osc.connect(gain);
+    gain.connect(musicContext.destination);
+
+    const now=musicContext.currentTime;
+
+    gain.gain.setValueAtTime(.05,now);
+    gain.gain.exponentialRampToValueAtTime(.001,now+.25);
+
+    osc.start(now);
+    osc.stop(now+.25);
+
+  }catch(error){}
 
 }
 
