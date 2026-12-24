@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -267,101 +266,6 @@ button:focus-visible {outline:2px solid var(--gold);outline-offset:4px}
   text-transform:uppercase;
 }
 
-/* FRIENDS */
-
-.collection {
-  max-width:1050px;
-  margin:auto;
-  padding:85px 25px 100px;
-}
-.section-heading {text-align:center;margin-bottom:40px}
-.section-heading h2 {
-  font-family:'Playfair Display',serif;
-  font-size:clamp(32px,5vw,48px);
-  font-weight:400;
-  margin-top:15px;
-}
-.section-heading p {
-  color:#aeb8aa;
-  font-size:12px;
-  line-height:1.9;
-  margin-top:12px;
-}
-.friends-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:15px;
-}
-.friend-card {
-  background:linear-gradient(140deg,#ffffff0c,#ffffff03);
-  border:1px solid #ffffff1b;
-  border-radius:4px;
-  min-height:155px;
-  padding:23px;
-  text-align:left;
-  color:var(--cream);
-  position:relative;
-  overflow:hidden;
-  cursor:pointer;
-  transition:.35s;
-  animation:appear .6s both;
-}
-.friend-card:hover {
-  transform:translateY(-5px);
-  border-color:#d8bd8577;
-  background:#ffffff12;
-}
-.friend-card:after {
-  content:'';
-  position:absolute;
-  right:-35px;
-  bottom:-65px;
-  width:140px;
-  height:140px;
-  border:1px solid #d8bd852b;
-  border-radius:50%;
-  transition:.5s;
-}
-.friend-card:hover:after {transform:scale(1.4)}
-.card-number {
-  font-family:'DM Mono',monospace;
-  color:var(--gold);
-  font-size:9px;
-  letter-spacing:2px;
-}
-.card-name {
-  font-family:'Playfair Display',serif;
-  font-size:27px;
-  margin-top:15px;
-  font-weight:400;
-}
-.card-description {
-  color:#abb5a8;
-  font-size:11px;
-  margin-top:7px;
-}
-.card-footer {
-  color:var(--gold);
-  font-size:9px;
-  letter-spacing:1px;
-  text-transform:uppercase;
-  margin-top:22px;
-}
-.site-footer {
-  text-align:center;
-  padding:55px 20px;
-  border-top:1px solid #ffffff16;
-  color:#929f91;
-  font-size:11px;
-  line-height:2.2;
-}
-.site-footer strong {
-  color:var(--gold);
-  font-family:'Playfair Display',serif;
-  font-size:20px;
-  font-weight:400;
-}
-
 /* LETTER PAGE */
 
 #letterPage {
@@ -613,7 +517,7 @@ button:focus-visible {outline:2px solid var(--gold);outline-offset:4px}
     repeating-linear-gradient(90deg,transparent 0 120px,#d4b17a08 120px 121px);
 }
 .theme-vio .page-name {color:#e8d1ac}
-.theme-vio .letter-paper {border-top:5px solid #a68a5e}
+  .theme-vio .letter-paper {border-top:5px solid #a68a5e}
 
 .theme-jam {
   --page-bg:#241f2b;
@@ -657,14 +561,10 @@ button:focus-visible {outline:2px solid var(--gold);outline-offset:4px}
 /* MOBILE */
 
 @media(max-width:700px) {
-  .friends-grid {grid-template-columns:repeat(2,1fr)}
 }
 @media(max-width:450px) {
   .topbar {padding:0 18px}
   .hero {padding-top:65px}
-  .friends-grid {gap:9px}
-  .friend-card {padding:16px 12px;min-height:145px}
-  .card-name {font-size:21px}
   .page-content {padding:20px 13px 65px}
   .page-hero {padding-top:65px}
   .letter-paper {padding:28px 23px}
@@ -938,21 +838,6 @@ button:focus-visible {outline:2px solid var(--gold);outline-offset:4px}
 
 </section>
 
-<section class="collection">
-
-  <div class="section-heading">
-    <div class="overline">A little gift for each of you</div>
-    <h2>The people who matter.</h2>
-    <p>
-      Find your name. Open your letter.<br>
-      There's something I want you to know.
-    </p>
-  </div>
-
-  <div class="friends-grid" id="friendsGrid"></div>
-
-</section>
-
 <footer class="site-footer">
   <strong>Made with love.</strong>
   <br>
@@ -1012,7 +897,7 @@ name:"Jai",
 theme:"theme-jai",
 kicker:"A SAFE PLACE IN EVERY STORM",
 subtitle:"For the person who always lets me lean on him",
-caption:"REDLINE · KEEP MOVING FORWARD",
+  caption:"REDLINE · KEEP MOVING FORWARD",
 description:"My shoulder to cry on",
 letter:`I honestly don't think you realize how much I appreciate having you in my life.
 
@@ -1347,31 +1232,6 @@ Yohan:`<svg viewBox="0 0 100 100" fill="none">
 
 return art[name] || "";
 }
-
-
-/* HOMEPAGE CARDS */
-
-const grid=document.getElementById("friendsGrid");
-
-friends.forEach((friend,index)=>{
-
-const card=document.createElement("button");
-
-card.className="friend-card";
-card.style.animationDelay=(index*.07)+"s";
-
-card.innerHTML=`
-<div class="card-number">NO. ${String(index+1).padStart(2,"0")}</div>
-<div class="card-name">${friend.name}</div>
-<div class="card-description">${friend.description}</div>
-<div class="card-footer">OPEN YOUR LETTER →</div>
-`;
-
-card.addEventListener("click",()=>openLetter(index));
-
-grid.appendChild(card);
-
-});
 
 
 /* CLICKABLE PRESENTS */
