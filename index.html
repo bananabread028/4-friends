@@ -4,1420 +4,1011 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Christmas, With Love — From S</title>
+<meta name="theme-color" content="#17251e">
+<title>December, With Love</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Space+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --gold:#dfc38b;
-  --cream:#f5eddf;
-  --dark:#101b16;
-  --green:#183a2b;
+  --cream:#f3eee4;
+  --gold:#d8bd85;
+  --green:#17271f;
+  --dark:#101a16;
 }
 
 * {box-sizing:border-box;margin:0;padding:0}
-
 html {scroll-behavior:smooth}
-
 body {
   background:var(--dark);
   color:var(--cream);
   font-family:'DM Sans',sans-serif;
   overflow-x:hidden;
 }
+button {font:inherit}
+button:focus-visible {outline:2px solid var(--gold);outline-offset:4px}
 
-button {font-family:inherit;cursor:pointer}
-
-button:focus-visible {
-  outline:2px solid var(--gold);
-  outline-offset:5px;
+@keyframes appear {
+  from {opacity:0;transform:translateY(22px)}
+  to {opacity:1;transform:translateY(0)}
+}
+@keyframes float {
+  0%,100% {transform:translateY(0)}
+  50% {transform:translateY(-8px)}
+}
+@keyframes twinkle {
+  0%,100% {opacity:.45}
+  50% {opacity:1}
+}
+@keyframes snow {
+  to {transform:translate3d(35px,110vh,0) rotate(360deg)}
+}
+@keyframes sway {
+  0%,100% {transform:rotate(-1deg)}
+  50% {transform:rotate(1deg)}
+}
+@keyframes lightGlow {
+  0%,100% {filter:drop-shadow(0 0 2px currentColor)}
+  50% {filter:drop-shadow(0 0 9px currentColor)}
+}
+@keyframes reveal {
+  from {opacity:0;transform:scale(.97) translateY(12px)}
+  to {opacity:1;transform:scale(1) translateY(0)}
+}
+@keyframes scan {
+  from {transform:translateY(-100%)}
+  to {transform:translateY(400%)}
 }
 
-/* ==================================
-   HOMEPAGE
-================================== */
+#effects {
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:50;
+  overflow:hidden;
+}
+.snowflake {
+  position:absolute;
+  top:-15px;
+  background:white;
+  border-radius:50%;
+  box-shadow:0 0 6px white;
+  animation:snow linear forwards;
+}
+
+/* HOME */
 
 #home {
   min-height:100vh;
+  background:
+    radial-gradient(ellipse at 50% 0%,#36523c 0%,transparent 55%),
+    linear-gradient(180deg,#192d22,#101a16 85%);
   position:relative;
   overflow:hidden;
-  background:
-    radial-gradient(ellipse at 50% 25%,#355a43 0%,transparent 45%),
-    linear-gradient(155deg,#142e23,#0b1914 80%);
 }
 
 .topbar {
-  height:65px;
-  padding:0 6%;
+  height:68px;
+  padding:0 7%;
   display:flex;
-  justify-content:space-between;
   align-items:center;
-  border-bottom:1px solid #ffffff15;
+  justify-content:space-between;
+  border-bottom:1px solid #ffffff18;
   position:relative;
-  z-index:5;
+  z-index:4;
 }
-
 .brand {
   font-family:'Playfair Display',serif;
-  font-size:15px;
-  letter-spacing:2px;
+  font-size:19px;
+  letter-spacing:1px;
 }
-
 .brand span {color:var(--gold)}
-
-.year {
-  font-family:'Space Mono',monospace;
+.sound-button,.back-button {
+  background:#ffffff09;
+  color:var(--cream);
+  border:1px solid #ffffff30;
+  padding:10px 15px;
+  border-radius:30px;
   font-size:9px;
-  color:#d8c59d;
-  letter-spacing:2px;
+  letter-spacing:1.5px;
+  cursor:pointer;
+  transition:.3s;
+}
+.sound-button:hover,.back-button:hover {
+  border-color:var(--gold);
+  background:#ffffff15;
 }
 
 .hero {
+  max-width:900px;
+  margin:auto;
+  padding:85px 20px 30px;
   text-align:center;
-  padding:65px 18px 10px;
-  position:relative;
-  z-index:2;
 }
-
-.eyebrow {
+.overline,.kicker {
   color:var(--gold);
-  font-family:'Space Mono',monospace;
-  font-size:9px;
-  letter-spacing:3px;
+  font-family:'DM Mono',monospace;
+  font-size:10px;
+  letter-spacing:4px;
   text-transform:uppercase;
+  animation:appear .8s both;
 }
-
 .hero h1 {
   font-family:'Playfair Display',serif;
-  font-weight:500;
-  font-size:clamp(43px,8vw,76px);
-  line-height:1.1;
-  margin:18px 0;
+  font-size:clamp(53px,9vw,95px);
+  font-weight:400;
+  line-height:1.04;
+  margin-top:24px;
+  animation:appear 1s .15s both;
 }
-
 .hero h1 em {
   color:var(--gold);
   font-weight:400;
 }
-
-.hero p {
-  color:#c4cdbf;
-  max-width:450px;
-  margin:auto;
-  font-size:12px;
+.hero-description {
+  max-width:460px;
+  margin:22px auto 0;
+  color:#c4cbbf;
+  font-size:13px;
   line-height:2;
+  animation:appear 1s .3s both;
 }
 
-/* ==================================
-   DETAILED CHRISTMAS TREE
-================================== */
+/* HAND-DRAWN TREE */
 
-.tree-area {
-  width:min(440px,100%);
-  height:540px;
-  margin:0 auto;
+.tree-scene {
+  width:min(100%,510px);
+  margin:35px auto 0;
   position:relative;
+  animation:appear 1s .35s both;
 }
-
-.tree-glow {
-  position:absolute;
-  width:370px;
-  height:390px;
-  top:40px;
-  left:50%;
-  transform:translateX(-50%);
-  background:#d9c08416;
-  filter:blur(65px);
-  border-radius:50%;
-}
-
-.tree {
-  width:320px;
-  height:405px;
-  position:absolute;
-  top:0;
-  left:50%;
-  transform:translateX(-50%);
-}
-
-.tree-star {
-  position:absolute;
-  z-index:8;
-  top:0;
-  left:50%;
-  transform:translateX(-50%);
-  width:36px;
-  height:36px;
-  background:linear-gradient(135deg,#fff0b9,#d6a94f);
-  clip-path:polygon(50% 0,62% 34%,100% 38%,72% 61%,81% 100%,50% 77%,19% 100%,28% 61%,0 38%,38% 34%);
-  filter:drop-shadow(0 0 12px #ffe7a0);
-  animation:starPulse 2s ease-in-out infinite alternate;
-}
-
-@keyframes starPulse {
-  to {filter:drop-shadow(0 0 25px #ffe8a3)}
-}
-
-.branch {
-  position:absolute;
-  left:50%;
-  transform:translateX(-50%);
-  background:linear-gradient(90deg,#102d20,#285c3a 45%,#39744a 53%,#163e2b);
-  clip-path:polygon(50% 0,100% 100%,0 100%);
-  filter:drop-shadow(0 8px 5px #0006);
-}
-
-.b1 {top:28px;width:115px;height:120px}
-.b2 {top:85px;width:185px;height:140px}
-.b3 {top:150px;width:255px;height:145px}
-.b4 {top:215px;width:320px;height:155px}
-
-.tree-center {
-  position:absolute;
-  left:50%;
-  top:45px;
-  height:315px;
-  width:2px;
-  transform:translateX(-50%);
-  background:linear-gradient(transparent,#b5a16b55,transparent);
-  z-index:3;
-}
-
-.trunk {
-  position:absolute;
-  left:50%;
-  bottom:28px;
-  transform:translateX(-50%);
-  height:60px;
-  width:36px;
-  background:linear-gradient(90deg,#432b1b,#805433,#4c301d);
-  border-radius:3px;
-}
-
-.ornament {
-  position:absolute;
-  width:13px;
-  height:13px;
-  border-radius:50%;
-  z-index:7;
-  box-shadow:inset -3px -3px 4px #0005,0 0 12px currentColor;
-  background:#d7b96d;
-  color:#d7b96d;
-}
-
-.ornament.red {background:#a84245;color:#a84245}
-.ornament.silver {background:#e4ddc9;color:#e4ddc9}
-.ornament.blue {background:#789aab;color:#789aab}
-
-.ornament:before {
-  content:"";
-  position:absolute;
-  height:4px;
-  width:5px;
-  background:#e8d8b0;
-  top:-3px;
-  left:4px;
-  border-radius:2px;
-}
-
-.light-string {
-  position:absolute;
-  z-index:5;
-  border-bottom:2px solid #e7c77b;
-  border-radius:50%;
-  opacity:.85;
-}
-
-.light-string.one {
-  width:135px;
-  height:65px;
-  top:90px;
-  left:92px;
-  transform:rotate(12deg);
-}
-
-.light-string.two {
-  width:225px;
-  height:95px;
-  top:174px;
-  left:47px;
-  transform:rotate(-5deg);
-}
-
-.light-string.three {
-  width:280px;
-  height:95px;
-  top:250px;
-  left:20px;
-  transform:rotate(4deg);
-}
-
-.tiny-light {
-  position:absolute;
-  width:5px;
-  height:5px;
-  border-radius:50%;
-  background:#ffe6a1;
-  box-shadow:0 0 9px #ffe6a1;
-  z-index:7;
-  animation:twinkle 1.6s infinite alternate;
-}
-
-@keyframes twinkle {
-  from {opacity:.4}
-  to {opacity:1;box-shadow:0 0 13px #ffe6a1}
-}
-
-.tree-ribbon {
-  position:absolute;
-  z-index:6;
-  height:8px;
-  width:48px;
-  border-radius:50%;
-  border-top:2px solid #b65b50;
-  transform:rotate(-20deg);
-}
-
-/* TREE GROUND */
-
-.snow-ground {
-  position:absolute;
-  bottom:110px;
-  left:50%;
-  transform:translateX(-50%);
-  width:410px;
-  height:30px;
-  background:radial-gradient(ellipse,#f0eadb35,transparent 70%);
-  filter:blur(8px);
-}
-
-/* ==================================
-   PRESENTS
-================================== */
-
-.gift-area {
-  position:relative;
-  z-index:9;
-  width:min(740px,100%);
-  margin:-110px auto 0;
-  padding:0 15px;
-}
-
-.gift-instruction {
-  text-align:center;
-  color:#e1d1aa;
-  font-family:'Cormorant Garamond',serif;
-  font-style:italic;
-  font-size:20px;
-  margin-bottom:23px;
-}
-
-.gifts {
-  display:flex;
-  flex-wrap:wrap;
-  justify-content:center;
-  align-items:flex-end;
-  gap:17px 15px;
-}
-
-.gift {
-  width:105px;
-  height:125px;
-  border:0;
-  background:transparent;
-  color:var(--cream);
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:flex-end;
-  transition:transform .3s;
-  animation:giftAppear .8s both;
-}
-
-.gift:hover {
-  transform:translateY(-10px) scale(1.04);
-}
-
-@keyframes giftAppear {
-  from {opacity:0;transform:translateY(20px)}
-  to {opacity:1;transform:translateY(0)}
-}
-
-.gift-box {
-  width:76px;
-  height:65px;
-  position:relative;
-  background:var(--gift);
-  box-shadow:inset -8px 0 #0002,0 10px 20px #0004;
-  border-radius:2px;
-  transition:.3s;
-}
-
-.gift:hover .gift-box {
-  filter:brightness(1.2);
-}
-
-.gift-box:before {
-  content:"";
-  position:absolute;
-  top:-12px;
-  left:-5px;
-  width:86px;
-  height:14px;
-  background:var(--gift);
-  border-radius:2px;
-  box-shadow:0 2px 4px #0004;
-}
-
-.gift-ribbon-v {
-  position:absolute;
-  width:12px;
-  height:100%;
-  background:var(--ribbon);
-  left:32px;
-  top:0;
-}
-
-.gift-ribbon-h {
-  position:absolute;
+.tree-art {
   width:100%;
-  height:9px;
-  background:var(--ribbon);
-  top:24px;
+  height:auto;
+  overflow:visible;
+  animation:sway 7s ease-in-out infinite;
 }
-
+.tree-outline {
+  stroke:#e8dfcd;
+  stroke-width:2.5;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  fill:none;
+}
+.tree-fill {
+  fill:#294c37;
+  stroke:#e8dfcd;
+  stroke-width:2.3;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.ornament {
+  stroke:#e8dfcd;
+  stroke-width:2;
+  fill:#b64d48;
+}
+.ornament.gold {fill:#d5b66f}
+.ornament.green {fill:#456b50}
+.ornament.light {fill:#e8dfcd}
+.tree-light {
+  animation:lightGlow 2s infinite;
+}
+.tree-light:nth-of-type(2n) {animation-delay:.8s}
+.tree-star {
+  fill:#e4c77f;
+  stroke:#f4e8c8;
+  stroke-width:2.3;
+  animation:twinkle 2.2s infinite;
+}
+.gift-outline {
+  stroke:#e8dfcd;
+  stroke-width:2.4;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.gift-ribbon {
+  stroke:#d9b77a;
+  stroke-width:3;
+  fill:none;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.gift-red {fill:#934a42}
+.gift-green {fill:#315b42}
+.gift-cream {fill:#e6dac2}
 .gift-bow {
-  position:absolute;
-  width:24px;
-  height:15px;
-  top:-25px;
-  left:25px;
-  border:4px solid var(--ribbon);
-  border-radius:50% 50% 0 50%;
-  transform:rotate(15deg);
+  stroke:#e8dfcd;
+  stroke-width:2.2;
+  fill:none;
+  stroke-linecap:round;
+  stroke-linejoin:round;
 }
-
-.gift-bow:after {
-  content:"";
-  position:absolute;
-  width:24px;
-  height:15px;
-  border:4px solid var(--ribbon);
-  border-radius:50% 50% 50% 0;
-  left:12px;
-  top:-4px;
-  transform:rotate(-25deg);
-}
-
-.gift-tag {
-  position:relative;
-  background:#f0dfb8;
-  color:#463b2d;
-  min-width:90px;
-  padding:6px 9px;
-  margin-top:10px;
-  transform:rotate(-2deg);
-  box-shadow:0 3px 6px #0004;
-  font-family:'Cormorant Garamond',serif;
-  font-size:16px;
-  font-weight:600;
-}
-
-.gift-tag:before {
-  content:"";
-  position:absolute;
-  width:5px;
-  height:5px;
-  border-radius:50%;
-  background:#7e5d3c;
-  top:3px;
-  left:50%;
-  transform:translateX(-50%);
-}
-
-.gift-hint {
-  font-family:'Space Mono',monospace;
-  color:#c9bd9e;
-  font-size:8px;
-  letter-spacing:1px;
+.hero-caption {
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  color:var(--gold);
+  font-size:17px;
   margin-top:5px;
 }
+.hero-bottom {
+  color:#a5b1a3;
+  font-family:'DM Mono',monospace;
+  font-size:9px;
+  letter-spacing:2px;
+  margin-top:20px;
+  text-transform:uppercase;
+}
 
-.home-footer {
+/* FRIENDS */
+
+.collection {
+  max-width:1050px;
+  margin:auto;
+  padding:85px 25px 100px;
+}
+.section-heading {text-align:center;margin-bottom:40px}
+.section-heading h2 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(32px,5vw,48px);
+  font-weight:400;
+  margin-top:15px;
+}
+.section-heading p {
+  color:#aeb8aa;
+  font-size:12px;
+  line-height:1.9;
+  margin-top:12px;
+}
+.friends-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+.friend-card {
+  background:linear-gradient(140deg,#ffffff0c,#ffffff03);
+  border:1px solid #ffffff1b;
+  border-radius:4px;
+  min-height:155px;
+  padding:23px;
+  text-align:left;
+  color:var(--cream);
+  position:relative;
+  overflow:hidden;
+  cursor:pointer;
+  transition:.35s;
+  animation:appear .6s both;
+}
+.friend-card:hover {
+  transform:translateY(-5px);
+  border-color:#d8bd8577;
+  background:#ffffff12;
+}
+.friend-card:after {
+  content:'';
+  position:absolute;
+  right:-35px;
+  bottom:-65px;
+  width:140px;
+  height:140px;
+  border:1px solid #d8bd852b;
+  border-radius:50%;
+  transition:.5s;
+}
+.friend-card:hover:after {transform:scale(1.4)}
+.card-number {
+  font-family:'DM Mono',monospace;
+  color:var(--gold);
+  font-size:9px;
+  letter-spacing:2px;
+}
+.card-name {
+  font-family:'Playfair Display',serif;
+  font-size:27px;
+  margin-top:15px;
+  font-weight:400;
+}
+.card-description {
+  color:#abb5a8;
+  font-size:11px;
+  margin-top:7px;
+}
+.card-footer {
+  color:var(--gold);
+  font-size:9px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  margin-top:22px;
+}
+.site-footer {
   text-align:center;
-  border-top:1px solid #ffffff18;
-  margin-top:65px;
-  padding:30px 15px;
-  color:#b9b9a8;
-  font-family:'Cormorant Garamond',serif;
-  font-style:italic;
-  font-size:17px;
+  padding:55px 20px;
+  border-top:1px solid #ffffff16;
+  color:#929f91;
+  font-size:11px;
+  line-height:2.2;
+}
+.site-footer strong {
+  color:var(--gold);
+  font-family:'Playfair Display',serif;
+  font-size:20px;
+  font-weight:400;
 }
 
-/* ==================================
-   SNOW
-================================== */
-
-.snowflake {
-  position:fixed;
-  top:-15px;
-  color:#fff;
-  opacity:.55;
-  pointer-events:none;
-  z-index:20;
-  animation:fall linear forwards;
-}
-
-@keyframes fall {
-  to {transform:translate(45px,110vh) rotate(360deg);opacity:0}
-}
-
-/* ==================================
-   LETTER PAGE GENERAL
-================================== */
+/* LETTER PAGE */
 
 #letterPage {
   display:none;
   min-height:100vh;
   position:relative;
+  background:var(--page-bg,#17251e);
   overflow:hidden;
-  padding-bottom:75px;
-  animation:enter .7s ease both;
 }
-
-@keyframes enter {
-  from {opacity:0;transform:translateY(12px)}
-  to {opacity:1;transform:translateY(0)}
+.page-background {
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
 }
-
-.page-nav {
-  height:65px;
-  padding:0 6%;
+.page-content {
+  position:relative;
+  z-index:2;
+  max-width:850px;
+  margin:auto;
+  padding:28px 22px 90px;
+}
+.page-navigation {
   display:flex;
-  align-items:center;
   justify-content:space-between;
-  border-bottom:1px solid #ffffff25;
-  position:relative;
-  z-index:10;
+  align-items:center;
 }
-
-.back {
-  background:transparent;
-  border:1px solid #ffffff55;
-  color:inherit;
-  padding:10px 14px;
-  font-size:9px;
-  letter-spacing:1px;
+.page-count {
+  color:#ffffff88;
+  font-family:'DM Mono',monospace;
+  font-size:10px;
+  letter-spacing:2px;
 }
-
-.back:hover {background:#ffffff19}
-
-.page-logo {
-  font-family:'Playfair Display',serif;
-  font-size:14px;
-}
-
-.page-main {
-  max-width:900px;
-  margin:55px auto;
-  padding:0 23px;
-  position:relative;
-  z-index:3;
-}
-
-.page-heading {
+.page-hero {
   text-align:center;
-  margin-bottom:30px;
+  padding:85px 10px 40px;
+  animation:appear .8s both;
 }
-
-.page-heading h2 {
+.page-kicker {
+  color:var(--accent,#d8bd85);
+  font-family:'DM Mono',monospace;
+  font-size:9px;
+  letter-spacing:4px;
+  text-transform:uppercase;
+}
+.page-name {
   font-family:'Playfair Display',serif;
-  font-size:clamp(45px,8vw,76px);
-  font-weight:500;
-  line-height:1.05;
+  font-size:clamp(55px,11vw,90px);
+  font-weight:400;
+  margin-top:20px;
+  line-height:1.1;
 }
-
-.page-heading p {
-  font-family:'Cormorant Garamond',serif;
-  font-size:22px;
-  font-style:italic;
+.page-subtitle {
+  color:#ffffffa9;
+  font-size:12px;
+  line-height:1.9;
+  margin-top:17px;
+}
+.theme-art {
+  max-width:430px;
+  min-height:85px;
+  margin:30px auto 0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  position:relative;
+}
+.theme-art svg {
+  width:85px;
+  height:85px;
+  overflow:visible;
+  animation:float 5s ease-in-out infinite;
+}
+.theme-caption {
+  color:var(--accent);
+  font-family:'DM Mono',monospace;
+  font-size:9px;
+  letter-spacing:2px;
   margin-top:12px;
 }
 
-.flower-display {
-  width:90px;
-  height:110px;
-  margin:0 auto 15px;
-}
-
-.flower-display svg {width:100%;height:100%}
-
-.flower-display path {stroke-linecap:round}
-
-.identity {
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:35px;
-  margin:25px auto 30px;
-}
-
-.identity-item {text-align:center}
-
-.identity-label {
-  display:block;
-  font-family:'Space Mono',monospace;
-  font-size:8px;
-  letter-spacing:2px;
-  text-transform:uppercase;
-  opacity:.7;
-  margin-bottom:7px;
-}
-
-.identity-item strong {
-  font-family:'Cormorant Garamond',serif;
-  font-size:20px;
-  font-weight:500;
-}
-
-.animal-display {
-  width:110px;
-  height:52px;
-  margin:auto;
-}
-
-.animal-display svg {width:100%;height:100%}
+/* PAPER */
 
 .letter-paper {
-  max-width:760px;
-  margin:25px auto;
-  padding:clamp(28px,6vw,65px);
-  background:#f5eee1;
-  color:#38382f;
-  box-shadow:0 25px 80px #0005;
+  max-width:690px;
+  margin:42px auto 0;
+  padding:clamp(30px,7vw,65px);
+  background:#f3eee4;
+  color:#393a32;
   position:relative;
+  box-shadow:0 25px 90px #0005;
+  animation:reveal .8s .15s both;
 }
-
 .letter-paper:before {
-  content:"";
+  content:'';
   position:absolute;
-  inset:10px;
-  border:1px solid #c5ae8466;
+  inset:15px;
+  border:1px solid #a38b603b;
   pointer-events:none;
 }
-
-.letter-content {
-  font-family:'Cormorant Garamond',serif;
-  font-size:20px;
-  line-height:1.9;
-  white-space:pre-line;
-}
-
-.letter-content::first-letter {
-  float:left;
-  font-size:47px;
-  line-height:1;
-  padding:5px 7px 0 0;
-  color:#a07d50;
-}
-
-.paper-decoration {
+.paper-top {
   text-align:center;
-  color:#a68b5d;
-  letter-spacing:8px;
-  font-size:12px;
-  margin-bottom:30px;
-}
-
-.signature {
-  margin-top:38px;
-  text-align:right;
-  font-family:'Cormorant Garamond',serif;
-  font-size:21px;
-  font-style:italic;
-  color:#796044;
-}
-
-.signature strong {
-  display:block;
-  font-family:'Playfair Display',serif;
-  font-style:normal;
-  font-size:25px;
-  font-weight:500;
-  margin-top:8px;
-}
-
-.page-footer {
-  text-align:center;
-  margin-top:35px;
-  font-family:'Cormorant Garamond',serif;
-  font-style:italic;
-  font-size:20px;
-}
-
-/* ==================================
-   JAI - RACING / UNSTABLE SMP
-================================== */
-
-body[data-theme="jai"] #letterPage {
-  background:
-    repeating-linear-gradient(135deg,transparent 0 60px,#ffffff04 60px 120px),
-    radial-gradient(ellipse at top,#6e252d,#151719 75%);
-}
-
-body[data-theme="jai"] .page-main {
-  max-width:1050px;
-}
-
-body[data-theme="jai"] .page-heading {
-  text-align:left;
-  padding:30px 8%;
-  border-left:5px solid #c63e45;
-  background:linear-gradient(90deg,#ffffff0b,transparent);
-}
-
-body[data-theme="jai"] .page-heading h2 {
-  font-family:'Space Mono',monospace;
-  text-transform:uppercase;
-  letter-spacing:-3px;
-  text-shadow:4px 4px #8d2e36;
-}
-
-body[data-theme="jai"] .page-heading p {color:#e7c5bd}
-
-body[data-theme="jai"] .letter-paper {
-  border-top:7px solid #a93c43;
-  border-bottom:7px solid #a93c43;
-}
-
-body[data-theme="jai"] .letter-paper:after {
-  content:"";
-  display:block;
-  height:7px;
-  margin-top:35px;
-  background:repeating-linear-gradient(90deg,#181818 0 15px,#f5eee1 15px 30px);
-}
-
-body[data-theme="jai"] .identity {justify-content:flex-start;padding-left:8%}
-
-/* ==================================
-   KIRKZEN - MINECRAFT ARG
-================================== */
-
-body[data-theme="kirkzen"] #letterPage {
-  background-color:#17251b;
-  background-image:
-    linear-gradient(#ffffff08 1px,transparent 1px),
-    linear-gradient(90deg,#ffffff08 1px,transparent 1px),
-    radial-gradient(ellipse at top,#3d6240,#111c15 75%);
-  background-size:35px 35px,35px 35px,auto;
-}
-
-body[data-theme="kirkzen"] .page-heading {
-  padding:25px;
-  border:2px dashed #8aab72;
-  background:#0d1b14b9;
-}
-
-body[data-theme="kirkzen"] .page-heading h2 {
-  font-family:'Space Mono',monospace;
-  font-size:clamp(32px,6vw,58px);
-  text-shadow:4px 4px #273c2a;
-}
-
-body[data-theme="kirkzen"] .letter-paper {
-  background:#e6e5d5;
-  border:8px solid #668a4c;
-  box-shadow:8px 8px #0005;
-}
-
-body[data-theme="kirkzen"] .letter-content {
-  font-family:'DM Sans',sans-serif;
-  font-size:14px;
-  line-height:2;
-}
-
-/* ==================================
-   PEARL - ADA WONG
-================================== */
-
-body[data-theme="pearl"] #letterPage {
-  background:
-    radial-gradient(ellipse at 80% 10%,#a33c50,#351c2b 40%,#15151b 85%);
-}
-
-body[data-theme="pearl"] .page-main {
-  max-width:820px;
-}
-
-body[data-theme="pearl"] .page-heading {
-  text-align:right;
-  padding:35px 9%;
-  border-right:1px solid #e0a9a766;
-}
-
-body[data-theme="pearl"] .page-heading h2 {
-  font-family:'Cormorant Garamond',serif;
-  font-style:italic;
-  letter-spacing:5px;
-}
-
-body[data-theme="pearl"] .letter-paper {
-  border-left:5px solid #96384c;
-  background:#f4ebdf;
-}
-
-body[data-theme="pearl"] .flower-display {margin-left:auto;margin-right:9%}
-
-/* ==================================
-   GAVIN - MINECRAFT
-================================== */
-
-body[data-theme="gavin"] #letterPage {
-  background:
-    linear-gradient(90deg,#ffffff07 1px,transparent 1px),
-    linear-gradient(#ffffff07 1px,transparent 1px),
-    radial-gradient(ellipse at top,#4c6b38,#132019 75%);
-  background-size:40px 40px;
-}
-
-body[data-theme="gavin"] .page-heading h2 {
-  font-family:'Space Mono',monospace;
-  text-shadow:5px 5px #203a24;
-}
-
-body[data-theme="gavin"] .page-heading {
-  background:#203c29aa;
-  border-bottom:8px solid #819c53;
-  padding:30px;
-}
-
-body[data-theme="gavin"] .letter-paper {
-  border:8px solid #76984e;
-  background:#e8e5d6;
-}
-
-body[data-theme="gavin"] .letter-content {
-  font-family:'DM Sans',sans-serif;
-  font-size:14px;
-  line-height:2;
-}
-
-/* ==================================
-   CHLOE - COZY CATS
-================================== */
-
-body[data-theme="chloe"] #letterPage {
-  background:
-    radial-gradient(circle at 15% 15%,#fff2df16 0 2px,transparent 3px),
-    radial-gradient(circle at 85% 55%,#fff2df17 0 2px,transparent 3px),
-    linear-gradient(135deg,#665c51,#39423e 80%);
-  background-size:65px 65px,85px 85px,auto;
-}
-
-body[data-theme="chloe"] .page-main {
-  max-width:770px;
-}
-
-body[data-theme="chloe"] .page-heading h2 {
-  font-family:'Cormorant Garamond',serif;
-  font-style:italic;
-  letter-spacing:2px;
-}
-
-body[data-theme="chloe"] .letter-paper {
-  background:#f5eddf;
-  border-radius:12px;
-  box-shadow:0 20px 60px #0004;
-}
-
-body[data-theme="chloe"] .letter-paper:before {
-  border:1px dashed #b6a48a;
-  border-radius:8px;
-}
-
-body[data-theme="chloe"] .page-footer {color:#f2d9c2}
-
-/* ==================================
-   LEAL - GOKAIGER
-================================== */
-
-body[data-theme="leal"] #letterPage {
-  background:
-    radial-gradient(ellipse at top,#843d4a,#202239 65%,#111827);
-}
-
-body[data-theme="leal"] .page-heading {
-  border-bottom:1px solid #d7ad7355;
-  padding-bottom:35px;
-}
-
-body[data-theme="leal"] .page-heading h2 {
-  font-family:'Space Mono',monospace;
-  letter-spacing:-3px;
-}
-
-body[data-theme="leal"] .letter-paper {
-  border-top:8px solid #a34b55;
-  border-bottom:2px solid #c5a66c;
-}
-
-body[data-theme="leal"] .page-footer {color:#e4c18d}
-
-/* ==================================
-   VIO - VINTAGE CINEMA
-================================== */
-
-body[data-theme="vio"] #letterPage {
-  background:
-    radial-gradient(ellipse at 50% 10%,#796748,#302b24 80%);
-}
-
-body[data-theme="vio"] .page-heading {
-  max-width:650px;
-  margin:0 auto 35px;
-  padding:35px 20px;
-  border-top:1px solid #d6bb8055;
-  border-bottom:1px solid #d6bb8055;
-}
-
-body[data-theme="vio"] .page-heading h2 {
-  font-family:'Cormorant Garamond',serif;
-  font-style:italic;
-  font-size:clamp(55px,9vw,90px);
-}
-
-body[data-theme="vio"] .letter-paper {
-  background:#e9dfcb;
-  border-radius:2px;
-  box-shadow:0 20px 80px #0008;
-}
-
-body[data-theme="vio"] .letter-content {font-size:21px}
-
-/* ==================================
-   JAM - BLACK CAT
-================================== */
-
-body[data-theme="jam"] #letterPage {
-  background:
-    radial-gradient(ellipse at 85% 15%,#81718255,transparent 35%),
-    linear-gradient(145deg,#37333d,#252d2b);
-}
-
-body[data-theme="jam"] .page-heading {
-  text-align:left;
-  padding-left:12%;
-}
-
-body[data-theme="jam"] .page-heading h2 {
-  font-family:'Cormorant Garamond',serif;
-  font-style:italic;
-}
-
-body[data-theme="jam"] .letter-paper {
-  border-radius:18px 18px 4px 4px;
-  background:#f1e9df;
-  border-top:6px solid #938397;
-}
-
-body[data-theme="jam"] .page-footer {color:#d4bfd7}
-
-/* ==================================
-   JILIANNE - WINTER / SOLDIER
-================================== */
-
-body[data-theme="jilianne"] #letterPage {
-  background:
-    linear-gradient(130deg,#34495c,#192b3a 55%,#17212c);
-}
-
-body[data-theme="jilianne"] .page-heading {
-  text-align:left;
-  max-width:690px;
-  margin-left:auto;
-  margin-right:auto;
-  padding-left:35px;
-  border-left:3px solid #8ca6bb;
-}
-
-body[data-theme="jilianne"] .page-heading h2 {
-  font-family:'Cormorant Garamond',serif;
+  color:#a18c68;
+  font-family:'DM Mono',monospace;
+  font-size:9px;
   letter-spacing:3px;
+  margin-bottom:35px;
+}
+.letter-greeting {
+  font-family:'Playfair Display',serif;
+  font-size:26px;
+  font-style:italic;
+  color:#354d3b;
+  margin-bottom:25px;
+}
+.letter-message {
+  font-size:13px;
+  line-height:2.15;
+  white-space:pre-line;
+  color:#46473f;
+}
+.letter-signoff {
+  color:#506b50;
+  font-family:'Playfair Display',serif;
+  font-size:20px;
+  font-style:italic;
+  margin-top:35px;
+}
+.letter-signature {
+  font-family:'Playfair Display',serif;
+  text-align:right;
+  font-size:19px;
+  color:#9c8051;
+  margin-top:12px;
+}
+.page-end {
+  text-align:center;
+  margin-top:45px;
+  color:var(--accent);
+  font-family:'Playfair Display',serif;
+  font-style:italic;
+  font-size:16px;
+}
+.page-bottom-decoration {
+  width:100%;
+  height:1px;
+  background:linear-gradient(90deg,transparent,#ffffff55,transparent);
+  margin-top:45px;
 }
 
-body[data-theme="jilianne"] .letter-paper {
-  border-left:5px solid #8299a9;
-  background:#f0eee6;
+/* INDIVIDUAL THEMES */
+
+.theme-jai {
+  --page-bg:#190e12;
+  --accent:#e75a60;
 }
+.theme-jai .page-background {
+  background:repeating-linear-gradient(135deg,transparent 0 70px,#e33c3c0a 70px 140px);
+}
+.theme-jai .page-name {
+  color:#fff0e9;
+  text-shadow:0 0 30px #e3323244;
+}
+.theme-jai .letter-paper {border-top:5px solid #d93c42}
+.theme-jai .theme-art {border-bottom:1px solid #e74b5133}
 
-body[data-theme="jilianne"] .page-footer {color:#c4d9e8}
-
-/* ==================================
-   YOHAN - CYBERPUNK EDGERUNNERS
-================================== */
-
-body[data-theme="yohan"] #letterPage {
+.theme-kirkzen {
+  --page-bg:#10190f;
+  --accent:#a7dc80;
+}
+.theme-kirkzen .page-background {
   background:
-    linear-gradient(90deg,#ffffff05 1px,transparent 1px),
-    linear-gradient(#ffffff05 1px,transparent 1px),
-    radial-gradient(ellipse at top,#57366e,#1c1b32 70%);
-  background-size:45px 45px;
+    linear-gradient(#8ad05b0a 1px,transparent 1px),
+    linear-gradient(90deg,#8ad05b0a 1px,transparent 1px);
+  background-size:35px 35px;
 }
-
-body[data-theme="yohan"] .page-heading h2 {
-  font-family:'Space Mono',monospace;
-  text-transform:uppercase;
-  color:#f3d7fa;
-  text-shadow:0 0 8px #da79ff,0 0 30px #a74dc9;
+.theme-kirkzen .page-name {
+  font-family:'DM Mono',monospace;
+  color:#b6ed91;
+  text-shadow:0 0 25px #8cd35c55;
 }
-
-body[data-theme="yohan"] .page-heading p {color:#e3b9ed}
-
-body[data-theme="yohan"] .letter-paper {
-  border-top:7px solid #a65bd2;
-  box-shadow:0 0 40px #b557d833,0 25px 80px #0005;
+.theme-kirkzen .letter-paper {border-top:5px solid #6e9f50}
+.theme-kirkzen .letter-greeting {font-family:'DM Mono',monospace}
+.terminal {
+  background:#080d08;
+  border:1px solid #8bc46b55;
+  padding:13px 18px;
+  color:#9bda7c;
+  font:10px/2 'DM Mono',monospace;
+  text-align:left;
+  width:min(100%,320px);
 }
+.terminal span {animation:twinkle 1s infinite}
 
-body[data-theme="yohan"] .page-footer {
-  color:#e7b6f7;
-  text-shadow:0 0 12px #c56ae6;
+.theme-pearl {
+  --page-bg:#190f17;
+  --accent:#e68b99;
 }
+.theme-pearl .page-background {
+  background:
+    radial-gradient(ellipse at 15% 30%,#922d4833,transparent 40%),
+    radial-gradient(ellipse at 90% 80%,#6c283a30,transparent 40%);
+}
+.theme-pearl .page-name {color:#f1d5d7}
+.theme-pearl .letter-paper {border-top:5px solid #9b374b}
+
+.theme-gavin {
+  --page-bg:#192516;
+  --accent:#a4c879;
+}
+.theme-gavin .page-background {
+  background:
+    linear-gradient(90deg,#7c9e5220 1px,transparent 1px),
+    linear-gradient(#7c9e5220 1px,transparent 1px);
+  background-size:50px 50px;
+}
+.theme-gavin .page-name {color:#d4e5b7}
+.theme-gavin .letter-paper {border-top:7px solid #729e48}
+
+.theme-chloe {
+  --page-bg:#28231f;
+  --accent:#d7bda0;
+}
+.theme-chloe .page-background {
+  background:radial-gradient(ellipse at top,#806f5b45,transparent 55%);
+}
+.theme-chloe .page-name {color:#f0dfc8}
+.theme-chloe .letter-paper {border-top:5px solid #b8a187}
+
+.theme-leal {
+  --page-bg:#151927;
+  --accent:#e4b86c;
+}
+.theme-leal .page-background {
+  background:
+    radial-gradient(circle at 50% 25%,#843c4b50,transparent 45%),
+    linear-gradient(120deg,#111a30,#261922);
+}
+.theme-leal .page-name {color:#f0d5a2}
+.theme-leal .letter-paper {border-top:5px solid #a93f4e}
+
+.theme-vio {
+  --page-bg:#28251e;
+  --accent:#d1ae7c;
+}
+.theme-vio .page-background {
+  background:
+    radial-gradient(ellipse at 50% 0%,#8b71504d,transparent 60%),
+    repeating-linear-gradient(90deg,transparent 0 120px,#d4b17a08 120px 121px);
+}
+.theme-vio .page-name {color:#e8d1ac}
+.theme-vio .letter-paper {border-top:5px solid #a68a5e}
+
+.theme-jam {
+  --page-bg:#241f2b;
+  --accent:#d5b8df;
+}
+.theme-jam .page-background {
+  background:
+    radial-gradient(ellipse at 15% 20%,#9b80a933,transparent 45%),
+    radial-gradient(ellipse at 85% 80%,#a989bd22,transparent 45%);
+}
+.theme-jam .page-name {color:#eee0f2}
+.theme-jam .letter-paper {border-top:5px solid #a68eb5}
+
+.theme-jilianne {
+  --page-bg:#17202b;
+  --accent:#b7c8dc;
+}
+.theme-jilianne .page-background {
+  background:
+    radial-gradient(ellipse at top,#6d829b42,transparent 55%),
+    linear-gradient(160deg,#111b27,#26313b);
+}
+.theme-jilianne .page-name {color:#d9e2ed}
+.theme-jilianne .letter-paper {border-top:5px solid #7d91a8}
+
+.theme-yohan {
+  --page-bg:#141528;
+  --accent:#e5b5f5;
+}
+.theme-yohan .page-background {
+  background:
+    radial-gradient(ellipse at 15% 20%,#a54edc33,transparent 45%),
+    radial-gradient(ellipse at 85% 70%,#edbd3e22,transparent 40%);
+}
+.theme-yohan .page-name {
+  color:#edc8f8;
+  text-shadow:0 0 25px #c04bea55;
+}
+.theme-yohan .letter-paper {border-top:5px solid #a35bd0}
 
 /* MOBILE */
 
-@media(max-width:550px) {
-  .hero {padding-top:50px}
-  .tree-area {transform:scale(.88);transform-origin:top center;margin-bottom:-60px}
-  .gift-area {margin-top:-70px}
-  .gift {width:90px;height:115px}
-  .gift-box {transform:scale(.85)}
-  .gift-tag {font-size:14px;min-width:78px}
-  .gifts {gap:12px 8px}
-  .page-nav {padding:0 12px}
-  .page-logo {font-size:11px}
-  .page-main {margin-top:35px}
-  .page-heading h2 {font-size:48px}
-  .identity {gap:20px}
-  .letter-content {font-size:18px}
-  .page-heading {text-align:center!important;padding:25px 15px!important}
-  .flower-display {margin:0 auto 15px!important}
+@media(max-width:700px) {
+  .friends-grid {grid-template-columns:repeat(2,1fr)}
 }
-
+@media(max-width:450px) {
+  .topbar {padding:0 18px}
+  .hero {padding-top:65px}
+  .friends-grid {gap:9px}
+  .friend-card {padding:16px 12px;min-height:145px}
+  .card-name {font-size:21px}
+  .page-content {padding:20px 13px 65px}
+  .page-hero {padding-top:65px}
+  .letter-paper {padding:28px 23px}
+  .letter-message {font-size:12px;line-height:2}
+}
 @media(prefers-reduced-motion:reduce) {
-  *,*::before,*::after {
+  *,*:before,*:after {
     animation-duration:.01ms!important;
     animation-iteration-count:1!important;
     scroll-behavior:auto!important;
+    transition-duration:.01ms!important;
   }
 }
 </style>
 </head>
 
-<body data-theme="christmas">
+<body>
 
-<!-- HOMEPAGE -->
+<div id="effects"></div>
 
 <section id="home">
 
-  <nav class="topbar">
-    <div class="brand">A CHRISTMAS <span>GIFT</span></div>
-    <div class="year">DECEMBER 2026</div>
-  </nav>
+<header class="topbar">
+  <div class="brand">december<span>.</span>with love</div>
+  <button class="sound-button" id="soundToggle">SOUND OFF</button>
+</header>
 
-  <header class="hero">
-    <div class="eyebrow">A little something, made with love</div>
+<main>
 
-    <h1>Wrapped in <em>gratitude.</em></h1>
+<section class="hero">
 
-    <p>
-      Underneath this tree are ten little gifts.
-      Each one holds a letter for someone who made
-      my life a little more special.
-    </p>
-  </header>
+  <div class="overline">A COLLECTION OF LITTLE APPRECIATIONS</div>
 
-  <div class="tree-area">
+  <h1>December,<br><em>with love.</em></h1>
 
-    <div class="tree-glow"></div>
+  <p class="hero-description">
+    A little something for the people who made this year
+    worth remembering. Ten names, ten stories, and ten
+    reminders of how much you mean to me.
+  </p>
 
-    <div class="tree">
+  <!-- CHRISTMAS TREE AND PRESENTS -->
 
-      <div class="tree-star"></div>
+  <div class="tree-scene">
 
-      <div class="branch b1"></div>
-      <div class="branch b2"></div>
-      <div class="branch b3"></div>
-      <div class="branch b4"></div>
+  <svg class="tree-art" viewBox="0 0 500 650"
+       xmlns="http://www.w3.org/2000/svg">
 
-      <div class="tree-center"></div>
+    <!-- TREE STAR -->
+    <path class="tree-star"
+      d="M250 8 L266 44 L305 48 L276 74
+         L285 113 L250 93 L215 113 L224 74
+         L195 48 L234 44 Z"/>
 
-      <div class="light-string one"></div>
-      <div class="light-string two"></div>
-      <div class="light-string three"></div>
+    <!-- TREE TOP -->
+    <path class="tree-fill"
+      d="M250 93
+      Q230 120 202 137 Q220 139 231 131
+      Q213 158 179 175 Q198 183 215 168
+      Q196 199 153 216 Q181 228 207 206
+      Q184 239 143 253 Q177 269 208 244
+      Q183 277 145 290 Q183 310 220 281
+      Q208 307 174 327 Q213 338 243 302
+      Q266 340 298 317 Q324 340 350 318
+      Q335 299 326 284 Q362 306 389 285
+      Q359 269 342 244 Q375 258 402 240
+      Q365 220 344 197 Q374 205 390 186
+      Q351 172 324 141 Q344 151 357 139
+      Q291 118 250 93 Z"/>
 
-      <div class="trunk"></div>
+    <!-- SECOND BRANCH LAYER -->
+    <path class="tree-fill"
+      d="M250 164
+      Q217 195 173 213 Q195 227 217 209
+      Q186 245 115 265 Q144 282 190 258
+      Q156 292 111 312 Q144 332 196 300
+      Q159 342 100 365 Q142 380 197 347
+      Q169 386 127 403 Q168 417 217 383
+      Q196 420 163 440 Q210 449 246 408
+      Q277 448 310 416 Q346 448 373 422
+      Q353 399 337 377 Q383 410 423 385
+      Q379 364 354 334 Q399 354 429 330
+      Q390 303 357 275 Q398 292 420 269
+      Q344 238 307 193 Z"/>
 
-      <!-- GOLD ORNAMENTS -->
-      <span class="ornament" style="top:85px;left:154px"></span>
-      <span class="ornament red" style="top:128px;left:105px"></span>
-      <span class="ornament silver" style="top:144px;left:207px"></span>
-      <span class="ornament blue" style="top:180px;left:140px"></span>
-      <span class="ornament red" style="top:200px;left:245px"></span>
-      <span class="ornament" style="top:235px;left:75px"></span>
-      <span class="ornament silver" style="top:250px;left:180px"></span>
-      <span class="ornament red" style="top:284px;left:125px"></span>
-      <span class="ornament blue" style="top:298px;left:225px"></span>
-      <span class="ornament" style="top:325px;left:160px"></span>
+    <!-- THIRD BRANCH LAYER -->
+    <path class="tree-fill"
+      d="M250 275
+      Q211 312 158 334 Q183 353 207 335
+      Q168 377 87 402 Q124 424 181 395
+      Q148 439 92 460 Q140 480 203 444
+      Q166 486 121 506 Q169 523 219 484
+      Q194 524 158 544 Q205 563 247 522
+      Q277 565 312 536 Q353 568 388 540
+      Q365 514 349 489 Q399 526 447 498
+      Q400 473 367 441 Q417 462 444 435
+      Q401 403 360 365 Q409 381 433 355
+      Q331 325 294 288 Z"/>
 
-      <!-- LIGHTS -->
-      <span class="tiny-light" style="top:85px;left:125px"></span>
-      <span class="tiny-light" style="top:115px;left:183px"></span>
-      <span class="tiny-light" style="top:155px;left:75px"></span>
-      <span class="tiny-light" style="top:172px;left:242px"></span>
-      <span class="tiny-light" style="top:210px;left:110px"></span>
-      <span class="tiny-light" style="top:240px;left:270px"></span>
-      <span class="tiny-light" style="top:270px;left:55px"></span>
-      <span class="tiny-light" style="top:300px;left:190px"></span>
-      <span class="tiny-light" style="top:330px;left:100px"></span>
-      <span class="tiny-light" style="top:350px;left:245px"></span>
+    <!-- BOTTOM BRANCH LAYER -->
+    <path class="tree-fill"
+      d="M250 390
+      Q210 425 148 452 Q175 473 208 451
+      Q165 496 72 525 Q113 548 179 515
+      Q146 559 101 578 Q150 597 207 563
+      Q183 590 150 608 Q196 622 243 584
+      Q275 619 316 594 Q357 620 393 596
+      Q373 574 354 548 Q408 580 451 551
+      Q407 526 377 493 Q420 512 444 488
+      Q360 457 302 414 Z"/>
 
-    </div>
+    <!-- TRUNK -->
+    <path d="M230 560 L270 560 L276 625 L224 625 Z"
+      fill="#81583e" stroke="#e8dfcd" stroke-width="2"/>
 
-    <div class="snow-ground"></div>
+    <!-- ORNAMENTS -->
+    <g class="tree-light">
+      <circle class="ornament" cx="246" cy="144" r="8"/>
+      <circle class="ornament gold" cx="304" cy="205" r="8"/>
+      <circle class="ornament green" cx="189" cy="257" r="9"/>
+      <circle class="ornament light" cx="252" cy="286" r="8"/>
+      <circle class="ornament gold" cx="351" cy="327" r="9"/>
+      <circle class="ornament" cx="143" cy="369" r="9"/>
+      <circle class="ornament green" cx="278" cy="397" r="9"/>
+      <circle class="ornament light" cx="365" cy="458" r="8"/>
+      <circle class="ornament gold" cx="196" cy="482" r="9"/>
+      <circle class="ornament" cx="294" cy="533" r="8"/>
+      <circle class="ornament green" cx="390" cy="554" r="8"/>
+    </g>
+
+    <!-- ORNAMENT STRINGS -->
+    <g class="tree-outline">
+      <path d="M246 128 L246 136 M304 189 L304 197
+      M189 240 L189 248 M252 269 L252 278
+      M351 309 L351 318 M143 350 L143 360
+      M278 379 L278 388 M365 441 L365 450
+      M196 464 L196 473 M294 516 L294 525
+      M390 537 L390 546"/>
+    </g>
+
+    <!-- PRESENT 1 -->
+    <g>
+      <rect class="gift-green gift-outline"
+        x="30" y="545" width="110" height="86"/>
+      <path class="gift-ribbon" d="M83 545 V631 M30 573 H140"/>
+      <path class="gift-bow" d="M83 545 Q50 511 44 535 Q49 556 83 545
+        Q116 511 123 535 Q116 556 83 545"/>
+    </g>
+
+    <!-- PRESENT 2 -->
+    <g>
+      <rect class="gift-red gift-outline"
+        x="116" y="568" width="110" height="63"/>
+      <path class="gift-ribbon" d="M168 568 V631 M116 591 H226"/>
+      <path class="gift-bow" d="M168 568 Q137 535 132 556 Q140 576 168 568
+        Q198 535 205 556 Q200 576 168 568"/>
+    </g>
+
+    <!-- PRESENT 3 -->
+    <g>
+      <rect class="gift-cream gift-outline"
+        x="195" y="580" width="125" height="80"/>
+      <path class="gift-ribbon" d="M254 580 V660 M195 604 H320"/>
+      <path class="gift-bow" d="M254 580 Q219 546 215 568 Q224 589 254 580
+        Q284 546 293 568 Q286 589 254 580"/>
+    </g>
+
+    <!-- PRESENT 4 -->
+    <g>
+      <rect class="gift-green gift-outline"
+        x="310" y="560" width="94" height="70"/>
+      <path class="gift-ribbon" d="M355 560 V630 M310 583 H404"/>
+      <path class="gift-bow" d="M355 560 Q327 528 321 547 Q329 568 355 560
+        Q383 528 392 547 Q385 568 355 560"/>
+    </g>
+
+    <!-- PRESENT 5 -->
+    <g>
+      <rect class="gift-red gift-outline"
+        x="380" y="535" width="91" height="95"/>
+      <path class="gift-ribbon" d="M423 535 V630 M380 565 H471"/>
+      <path class="gift-bow" d="M423 535 Q391 501 387 521 Q397 543 423 535
+        Q451 501 460 521 Q454 543 423 535"/>
+    </g>
+
+    <!-- PRESENT 6 -->
+    <g>
+      <rect class="gift-cream gift-outline"
+        x="340" y="615" width="70" height="42"/>
+      <path class="gift-ribbon" d="M375 615 V657 M340 631 H410"/>
+      <path class="gift-bow" d="M375 615 Q350 590 347 605 Q353 624 375 615
+        Q398 590 404 605 Q399 624 375 615"/>
+    </g>
+
+    <!-- PRESENT 7 -->
+    <g>
+      <rect class="gift-green gift-outline"
+        x="76" y="620" width="72" height="40"/>
+      <path class="gift-ribbon" d="M112 620 V660 M76 634 H148"/>
+      <path class="gift-bow" d="M112 620 Q88 594 83 610 Q89 628 112 620
+        Q135 594 141 610 Q135 628 112 620"/>
+    </g>
+
+  </svg>
 
   </div>
 
-  <!-- GIFTS ARE CREATED WITH JAVASCRIPT -->
-
-  <div class="gift-area">
-
-    <div class="gift-instruction">
-      Choose your present. There's a letter inside.
-    </div>
-
-    <div class="gifts" id="gifts"></div>
-
+  <div class="hero-caption">
+    Some people are the best part of every year.
   </div>
 
-  <footer class="home-footer">
-    Some of the best gifts aren't things.
-    They're the people we get to keep.
-    <br><br>
-    With love, from S.
-  </footer>
+  <div class="hero-bottom">
+    A CHRISTMAS GIFT · MADE WITH LOVE · 10 SPECIAL PEOPLE
+  </div>
 
 </section>
 
+<section class="collection">
 
-<!-- INDIVIDUAL LETTER PAGE -->
+  <div class="section-heading">
+    <div class="overline">A little gift for each of you</div>
+    <h2>The people who matter.</h2>
+    <p>
+      Find your name. Open your letter.<br>
+      There's something I want you to know.
+    </p>
+  </div>
+
+  <div class="friends-grid" id="friendsGrid"></div>
+
+</section>
+
+<footer class="site-footer">
+  <strong>Made with love.</strong>
+  <br>
+  For the memories, the laughter, the comfort,<br>
+  and all the little things that made this year special.
+  <br><br>
+  DECEMBER · A GIFT FROM ME TO YOU
+</footer>
+
+</main>
+</section>
+
+<!-- INDIVIDUAL LETTER PAGES -->
 
 <section id="letterPage">
 
-  <nav class="page-nav">
-    <button class="back" onclick="goHome()">← BACK TO THE TREE</button>
-    <div class="page-logo">A LETTER FOR YOU</div>
-  </nav>
+  <div class="page-background" id="pageBackground"></div>
 
-  <main class="page-main">
+  <div class="page-content">
 
-    <header class="page-heading">
+    <nav class="page-navigation">
+      <button class="back-button" onclick="goHome()">
+        ← ALL LETTERS
+      </button>
+      <div class="page-count" id="pageCount">01 / 10</div>
+    </nav>
 
-      <div class="flower-display" id="flowerDisplay"></div>
-
-      <h2 id="friendName"></h2>
-
-      <p id="friendSubtitle"></p>
-
+    <header class="page-hero">
+      <div class="page-kicker" id="pageKicker"></div>
+      <h1 class="page-name" id="pageName"></h1>
+      <p class="page-subtitle" id="pageSubtitle"></p>
+      <div class="theme-art" id="themeArt"></div>
+      <div class="theme-caption" id="themeCaption"></div>
     </header>
 
-    <div class="identity">
-
-      <div class="identity-item">
-        <span class="identity-label">Your flower</span>
-        <strong id="friendFlower"></strong>
-      </div>
-
-      <div class="identity-item">
-        <span class="identity-label">Your animal</span>
-        <div class="animal-display" id="animalDisplay"></div>
-        <strong id="friendAnimal"></strong>
-      </div>
-
-    </div>
-
     <article class="letter-paper">
-
-      <div class="paper-decoration">✦ &nbsp; WITH LOVE &nbsp; ✦</div>
-
-      <div class="letter-content" id="letterContent"></div>
-
-      <div class="signature">
-        With appreciation,
-        <strong>-from S</strong>
-      </div>
-
+      <div class="paper-top">A LETTER, WRITTEN WITH APPRECIATION</div>
+      <div class="letter-greeting" id="greeting"></div>
+      <div class="letter-message" id="letterMessage"></div>
+      <div class="letter-signoff">With all my appreciation,</div>
+      <div class="letter-signature">Your friend.</div>
     </article>
 
-    <div class="page-footer">
-      You are appreciated. Always.
-    </div>
+    <div class="page-end">You are appreciated more than you know.</div>
+    <div class="page-bottom-decoration"></div>
 
-  </main>
-
+  </div>
 </section>
-
 
 <script>
 
-/* ==================================
-   FLOWER ILLUSTRATIONS
-================================== */
-
-const flowerColors = {
-  Jai:"#e6bb52",
-  Kirkzen:"#f0d78c",
-  Pearl:"#d98fa5",
-  Gavin:"#e47c65",
-  Chloe:"#e8a8bc",
-  Leal:"#b94f59",
-  Vio:"#e9bb4f",
-  Jam:"#aa91c0",
-  Jilianne:"#eee5d3",
-  Yohan:"#c65c70"
-};
-
-function flowerSVG(name) {
-
-  const color = flowerColors[name] || "#d9bd83";
-
-  let petals="";
-
-  for(let i=0;i<8;i++) {
-    petals+=`
-      <ellipse cx="50" cy="25" rx="11" ry="23"
-        fill="${color}"
-        transform="rotate(${i*45} 50 50)"/>
-    `;
-  }
-
-  return `
-  <svg viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg">
-    <path d="M50 55 Q48 88 50 115"
-      stroke="#65845c" stroke-width="3" fill="none"/>
-    <path d="M50 90 Q21 68 20 93 Q36 104 50 90"
-      fill="#65845c"/>
-    <path d="M50 99 Q76 73 82 96 Q67 111 50 99"
-      fill="#78996c"/>
-    ${petals}
-    <circle cx="50" cy="50" r="11" fill="#d6ac60"/>
-    <circle cx="47" cy="47" r="3" fill="#f9eac0"/>
-  </svg>`;
-}
-
-
-/* ==================================
-   ANIMAL ILLUSTRATIONS
-================================== */
-
-const animalSVG = {
-
-"Golden Retriever":`
-<svg viewBox="0 0 130 70" fill="none" stroke="#b28b55"
-stroke-width="2.2" stroke-linecap="round">
-<path d="M20 43 Q18 20 40 22 Q53 8 76 23 Q103 19 108 40 Q111 55 91 55 L34 55 Q18 54 20 43Z"/>
-<path d="M36 24 Q23 10 18 29 L27 40"/>
-<path d="M77 26 Q94 8 99 29 L91 39"/>
-<path d="M37 55 L34 66 M82 55 L85 66"/>
-<circle cx="91" cy="37" r="2" fill="#b28b55"/>
-<path d="M102 43 Q118 33 117 21"/>
-</svg>`,
-
-"Duck":`
-<svg viewBox="0 0 130 70" fill="none" stroke="#b18e4e"
-stroke-width="2.4" stroke-linecap="round">
-<path d="M26 48 Q26 28 50 30 Q63 10 80 24 Q91 29 86 39 Q108 35 113 43 L99 48 Q91 62 57 59 Q31 59 26 48Z"/>
-<path d="M42 37 Q60 27 76 40 Q62 51 42 47Z"/>
-<circle cx="79" cy="27" r="2" fill="#b18e4e"/>
-<path d="M84 34 L102 36 L87 41"/>
-<path d="M49 58 L47 66 M73 59 L75 66"/>
-</svg>`,
-
-"Swan":`
-<svg viewBox="0 0 130 70" fill="none" stroke="#b8a78e"
-stroke-width="2.2" stroke-linecap="round">
-<path d="M16 49 Q40 20 73 40 Q92 51 110 45 Q90 65 48 57 Q26 56 16 49Z"/>
-<path d="M60 43 Q82 33 77 18 Q73 6 88 8 Q97 10 91 17"/>
-<path d="M91 13 L105 16 L92 19"/>
-<path d="M42 47 Q56 31 76 45"/>
-</svg>`,
-
-"Fox":`
-<svg viewBox="0 0 130 70" fill="none" stroke="#b97d54"
-stroke-width="2.2" stroke-linecap="round">
-<path d="M21 38 L30 12 L49 26 Q66 14 88 27 L107 18 L101 43 Q87 58 53 56 Q29 55 21 38Z"/>
-<path d="M30 12 L43 29 M107 18 L94 31"/>
-<path d="M46 39 Q65 51 87 39"/>
-<circle cx="49" cy="34" r="2" fill="#b97d54"/>
-<circle cx="85" cy="34" r="2" fill="#b97d54"/>
-</svg>`,
-
-"Cat":`
-<svg viewBox="0 0 130 70" fill="none" stroke="#9e907d"
-stroke-width="2.2" stroke-linecap="round">
-<path d="M26 57 L26 24 L45 37 Q63 26 83 37 L103 24 L103 57 Q68 69 26 57Z"/>
-<path d="M26 24 L45 37 M103 24 L83 37"/>
-<path d="M40 48 L48 49 M81 49 L89 48"/>
-<path d="M64 51 L68 51 L66 54Z"/>
-<path d="M65 55 L52 58 M67 55 L80 58"/>
-<path d="M103 57 Q121 56 119 37"/>
-</svg>`,
-
-"Wolf":`
-<svg viewBox="0 0 130 70" fill="none" stroke="#a68e6d"
-stroke-width="2.2" stroke-linecap="round">
-<path d="M22 51 L26 25 L44 37 L65 20 L88 31 L110 27 L101 51 L75 61 L42 57Z"/>
-<path d="M26 25 L42 40 M65 20 L70 38"/>
-<circle cx="91" cy="40" r="2" fill="#a68e6d"/>
-<path d="M48 57 L45 66 M80 58 L83 66"/>
-</svg>`,
-
-"Dolphin":`
-<svg viewBox="0 0 130 70" fill="none" stroke="#8baeb5"
-stroke-width="2.2" stroke-linecap="round">
-<path d="M12 40 Q42 10 84 30 Q101 39 117 24 Q109 45 88 50 Q53 65 25 47 L12 40Z"/>
-<path d="M65 29 L74 12 L84 30"/>
-<path d="M55 49 L49 63 L73 52"/>
-<circle cx="96" cy="35" r="2" fill="#8baeb5"/>
-</svg>`,
-
-"Black Cat":`
-<svg viewBox="0 0 130 70" fill="none" stroke="#89758d"
-stroke-width="2.2" stroke-linecap="round">
-<path d="M25 57 L25 19 L47 36 Q65 23 84 36 L106 19 L106 57 Q65 70 25 57Z"/>
-<path d="M25 19 L47 36 M106 19 L84 36"/>
-<path d="M45 47 L51 47 M79 47 L85 47"/>
-<path d="M63 50 L68 50 L65 54Z"/>
-<path d="M65 55 L53 59 M67 55 L80 59"/>
-<path d="M106 55 Q122 43 119 27"/>
-</svg>`,
-
-"Owl":`
-<svg viewBox="0 0 130 70" fill="none" stroke="#9e937e"
-stroke-width="2.2" stroke-linecap="round">
-<path d="M22 59 L29 15 L48 30 Q64 20 82 30 L101 15 L108 59 Q64 70 22 59Z"/>
-<circle cx="48" cy="41" r="12"/>
-<circle cx="82" cy="41" r="12"/>
-<circle cx="48" cy="41" r="3" fill="#9e937e"/>
-<circle cx="82" cy="41" r="3" fill="#9e937e"/>
-<path d="M62 49 L65 56 L69 49"/>
-</svg>`,
-
-"Deer":`
-<svg viewBox="0 0 130 70" fill="none" stroke="#b18e61"
-stroke-width="2.2" stroke-linecap="round">
-<path d="M37 56 Q35 37 53 36 Q64 20 82 37 Q101 34 105 49 L93 59 L45 59Z"/>
-<path d="M65 35 L55 15 L43 7 M55 15 L60 4"/>
-<path d="M83 36 L93 15 L106 7 M93 15 L88 4"/>
-<circle cx="83" cy="42" r="2" fill="#b18e61"/>
-</svg>`
-};
-
-
-/* ==================================
-   ALL TEN FRIENDS
-================================== */
+/* FRIEND DATABASE */
 
 const friends = [
 
 {
 name:"Jai",
-theme:"jai",
-color:"#a83e46",
-ribbon:"#e0c58a",
-flower:"Sunflower",
-animal:"Golden Retriever",
-subtitle:"My shoulder to cry on.",
-message:`I honestly don't think you realize how much I appreciate having you in my life. You have become one of those people I know I can turn to when everything feels too heavy. Thank you for being my shoulder to cry on, for letting me express what I feel, and for making me feel like I don't have to carry every difficult thing by myself.
+theme:"theme-jai",
+kicker:"A SAFE PLACE IN EVERY STORM",
+subtitle:"For the person who always lets me lean on him",
+caption:"REDLINE · KEEP MOVING FORWARD",
+description:"My shoulder to cry on",
+letter:`I honestly don't think you realize how much I appreciate having you in my life.
+
+You have become one of those people I know I can turn to when everything feels too heavy. Thank you for being my shoulder to cry on, for letting me express what I feel, and for making me feel like I don't have to carry every difficult thing by myself.
 
 There are moments when I don't even know how to explain what's going on in my head. Sometimes I just need someone who will listen, someone who won't make me feel like my emotions are too much, and someone who will stay even when I don't have the right words. Thank you for being that person.
 
-I hope you know that your presence means so much more than you probably realize. It's comforting knowing that I have someone I can turn to without feeling like I have to pretend that everything is okay. You have given me a kind of comfort that I genuinely value, and I don't ever want you to think that it goes unnoticed.
+I genuinely appreciate how you make me feel safe enough to be vulnerable. It's not something I take lightly. Knowing that I have someone I can talk to, especially during difficult moments, means more than I can properly put into words.
 
-I hope you also know that you deserve the same comfort, patience, and understanding that you give to other people. You don't always have to be strong. You deserve to have someone listen to you, too. You deserve to have days when you can let your guard down and know that someone will be there for you.
+I hope you know that you deserve the same comfort, patience, and understanding that you give to other people. You don't always have to be strong. You deserve to have someone listen to you, too. You deserve to be cared for just as much as you care for others.
 
-Thank you for being my safe place, for being patient with me, and for being someone I can lean on without feeling ashamed of needing help.
+Thank you for being my safe place, for trusting me with your presence, and for being someone I can lean on without feeling ashamed of needing help.
 
-I'm genuinely grateful that our paths crossed. I hope this Christmas brings you the happiness, peace, and wonderful memories you deserve.
+I'm genuinely grateful that our paths crossed. I hope this Christmas brings you the happiness and peace you deserve.
 
-And no matter how chaotic life gets, I hope you never forget how appreciated you are.`
+You will always be someone worth appreciating, Jai.`
 },
 
 {
 name:"Kirkzen",
-theme:"kirkzen",
-color:"#466b43",
-ribbon:"#d5c48d",
-flower:"Daisy",
-animal:"Duck",
-subtitle:"My favorite source of terrible jokes.",
-message:`One thing I genuinely appreciate about you is how effortlessly you can make me laugh. You have this way of making even an ordinary day feel a little less ordinary, and sometimes all it takes is one of your corny jokes to make my mood completely change.
+theme:"theme-kirkzen",
+kicker:"A LITTLE CHAOS, A LOT OF LAUGHTER",
+subtitle:"For the person who can make a bad day better",
+caption:"WORLD STATUS: FRIENDSHIP ACTIVE",
+description:"My personal mood changer",
+letter:`One thing I genuinely appreciate about you is how effortlessly you can make me laugh.
+
+You have this way of making even an ordinary day feel a little less ordinary, and sometimes all it takes is one of your corny jokes to make my mood completely change.
 
 I don't think you understand how valuable that is. There are days when everything feels repetitive, stressful, or just plain exhausting. Then somehow, you show up with the most unserious joke imaginable, and suddenly things don't feel so bad anymore.
 
 Thank you for being someone who knows how to cheer me up without necessarily having to make a big effort. Sometimes the smallest things make the biggest difference, and your humor is one of those things.
 
-I appreciate the way you bring laughter into conversations and how you make moments memorable. Even jokes that make absolutely no sense somehow become funny because they're coming from you. I hope you never feel like those little moments are insignificant, because they really aren't.
+I hope you never lose that part of yourself. Your corny jokes, your humor, and your ability to make people laugh are things that make you special. Never think that the little things you do go unnoticed, because they really don't.
 
-I hope you never lose that playful side of yourself. Your humor, your personality, and your ability to make people laugh are things that make you special. Never think that the little things you do go unnoticed, because they don't.
+I hope you receive as much happiness as you give to the people around you. May your Christmas be filled with good memories, peaceful days, and absolutely terrible jokes that somehow still make everyone laugh.
 
-I also hope that whenever you have a difficult day, you have people around you who can make you laugh the same way you make other people laugh. You deserve happiness, kindness, and people who appreciate you just as much as you appreciate them.
-
-May your Christmas be filled with good memories, peaceful days, and absolutely terrible jokes that somehow still make everyone laugh.
-
-Thank you for being you. I'm genuinely glad I get to have you as a friend.`
+Thank you for being you. I'm glad I get to have you as a friend.`
 },
 
 {
 name:"Pearl",
-theme:"pearl",
-color:"#8e3449",
-ribbon:"#d7b8bd",
-flower:"Tulip",
-animal:"Swan",
-subtitle:"A gentle presence I am thankful for.",
-message:`I want you to know how thankful I am to have you in my life. You're one of those people whose presence makes a difference even without doing anything extraordinary. Thank you for always listening to me, for being there when I need someone, and for making me feel that what I have to say matters.
+theme:"theme-pearl",
+kicker:"A QUIET KIND OF COMFORT",
+subtitle:"For the person who always makes time to listen",
+caption:"CONFIDENTIAL · TRUSTED",
+description:"Someone who always listens",
+letter:`I want you to know how thankful I am to have you in my life.
+
+You're one of those people whose presence makes a difference even without doing anything extraordinary. Thank you for always listening to me, for being there when I need someone, and for making me feel that what I have to say matters.
 
 I appreciate how you give people space to talk and how you make them feel heard. It's something I don't think everyone realizes is important. Sometimes people don't need immediate solutions or advice. Sometimes they just need someone who is willing to listen, and I'm lucky to have someone like you.
 
 I hope you know that I notice your kindness. I notice the times you make yourself available, the moments you listen, and all the little ways you show that you care. Even if I don't always say it, those things mean more to me than you probably realize.
 
-I also want you to remember that you deserve the same kindness you give to others. You deserve to be listened to, understood, and appreciated. You shouldn't have to keep everything to yourself just because you're used to being there for other people.
+I also hope that you remember to take care of yourself. You deserve to be listened to just as much as you listen to others. You deserve people who make you feel appreciated, understood, and important.
 
-Thank you for being someone I can talk to, someone I can trust with my thoughts, and someone whose presence I genuinely value.
+Thank you for being a person I can talk to, someone I can trust with my thoughts, and someone whose presence I genuinely value.
 
-I hope this Christmas gives you countless reasons to smile. I hope you find happiness in the little things and that life gives back all the kindness you've shared with the people around you.
+I hope this Christmas gives you countless reasons to smile. You deserve every good thing that comes your way.
 
-I'm very grateful for you, Pearl. Never doubt that you have a special place in my life.`
+I'm very grateful for you, Pearl.`
 },
 
 {
 name:"Gavin",
-theme:"gavin",
-color:"#557a3c",
-ribbon:"#d4c18b",
-flower:"Hibiscus",
-animal:"Fox",
-subtitle:"Our resident chaos creator.",
-message:`I think one of the funniest things about our friendship is how you always manage to make me laugh, even when you're being incredibly annoying on purpose. Your ragebaiting deserves its own award, honestly. Sometimes I genuinely cannot tell whether you're being serious or whether your only goal in life is to see how long it takes before I lose my patience.
+theme:"theme-gavin",
+kicker:"CERTIFIED CHAOS CREATOR",
+subtitle:"For the person who makes everything entertaining",
+caption:"ACHIEVEMENT UNLOCKED · FRIENDSHIP",
+description:"The professional ragebaiter",
+letter:`I think one of the funniest things about our friendship is how you always manage to make me laugh, even when you're being incredibly annoying on purpose.
+
+Your ragebaiting deserves its own award, honestly. Sometimes I genuinely cannot tell whether you're being serious or whether your only goal in life is to see how long it takes before I lose my patience.
 
 But jokes aside, I really do appreciate you.
 
 Thank you for making our interactions entertaining, for bringing your own kind of energy into the group, and for making ordinary conversations memorable. Your humor might be chaotic, questionable, and occasionally deserving of an entire lecture, but it's also one of the things that makes you fun to be around.
-
-I think friendships become special because of the little things people bring into them. The jokes, the arguments that aren't really arguments, the random conversations, and all those moments that wouldn't mean much to anyone else but somehow become memories worth keeping.
 
 I hope you understand that making people laugh is something worth appreciating. You bring moments of happiness into people's days, and sometimes that's exactly what they need.
 
@@ -1432,38 +1023,38 @@ Keep being you, Gavin. The world is already chaotic, but somehow you're making i
 
 {
 name:"Chloe",
-theme:"chloe",
-color:"#a99a86",
-ribbon:"#e5d6c1",
-flower:"Cherry Blossom",
-animal:"Cat",
-subtitle:"A quiet friendship that means so much.",
-message:`I know you're a quiet person, and maybe we don't always have the loudest or most eventful conversations, but I want you to know that you are genuinely important to me.
+theme:"theme-chloe",
+kicker:"THE BEAUTY OF QUIET FRIENDSHIPS",
+subtitle:"For someone whose presence means more than words",
+caption:"A LITTLE CORNER OF PEACE",
+description:"A close friend I deeply appreciate",
+letter:`I know you're a quiet person, and maybe we don't always have the loudest or most eventful conversations, but I want you to know that you are genuinely important to me.
 
 I think sometimes people underestimate quiet friendships. They assume that a friendship has to be full of constant conversations, jokes, or attention to be meaningful. But I don't think that's true at all. You have shown me that someone can be a very important part of my life simply by being themselves.
 
 Even if you're not always the loudest person in the room, your presence matters. I appreciate having you around, sharing moments with you, and knowing that you're someone I can consider a close friend.
 
-I hope you never think that being quiet makes you any less important. You don't have to constantly talk, entertain people, or change your personality just to make your presence matter. You are already someone worth knowing and someone worth keeping in my life.
-
-I want you to know that even the smallest interactions with you are something I appreciate. Friendships don't always have to be loud to be genuine, and I'm thankful for the kind of friendship we have.
+I hope you never feel that being quiet makes you any less important. You don't have to change yourself to be noticed or appreciated. You are already someone worth knowing and someone worth keeping in my life.
 
 Thank you for being part of my days, even the ordinary ones. I'm grateful for the friendship we've built, and I hope we continue making more memories together.
 
 This Christmas, I wish you happiness, peace, and plenty of reasons to smile. I hope you always find people who appreciate you for exactly who you are.
 
-You may be quiet, Chloe, but your place in my life is anything but small.`
+You may be quiet, Chloe, but your place in my life is anything but small.
+
+Merry Christmas.`
 },
 
 {
 name:"Leal",
-theme:"leal",
-color:"#873c49",
-ribbon:"#d8c18a",
-flower:"Red Rose",
-animal:"Wolf",
-subtitle:"Someone I know I can count on.",
-message:`I just want to take a moment to tell you how much I appreciate having you as a friend. You're someone I feel I can count on, and that's something I never want to take for granted.
+theme:"theme-leal",
+kicker:"A FRIEND WORTH COUNTING ON",
+subtitle:"For someone who makes friendship feel dependable",
+caption:"THE CREW · ALWAYS TOGETHER",
+description:"Someone I can always count on",
+letter:`I just want to take a moment to tell you how much I appreciate having you as a friend.
+
+You're someone I feel I can count on, and that's something I never want to take for granted.
 
 It's not always easy to find people who make you feel like you have someone on your side. Someone you can trust, someone who will be there when you need them, and someone whose presence makes difficult situations feel a little more manageable.
 
@@ -1473,24 +1064,25 @@ I appreciate the reliability you bring into our friendship. Even the thought of 
 
 I hope you know that you can count on me, too. Friendship should never be a one-sided thing, and I want you to have someone who supports you just as much as you support others.
 
-I hope you also give yourself enough time to rest and take care of yourself. You deserve people who show up for you, who appreciate your efforts, and who remind you that you matter.
-
 Thank you for being dependable, for being part of my life, and for giving me another reason to appreciate the people I have around me.
 
 May this Christmas bring you wonderful adventures, happiness, and all the good things you deserve.
 
-I'm glad I get to call you my friend, Leal.`
+Here's to more memories and more adventures with our little crew.
+
+I'm grateful for you, Leal.`
 },
 
 {
 name:"Vio",
-theme:"vio",
-color:"#786343",
-ribbon:"#e5c68a",
-flower:"Sunflower",
-animal:"Dolphin",
-subtitle:"The happy pill of our little group.",
-message:`It's honestly nice having someone like you around, especially because you have this ability to make people laugh without even trying too hard. You're one of those people who bring a certain kind of happiness into a group, and I think that's something worth appreciating.
+theme:"theme-vio",
+kicker:"THE HAPPINESS IN AN ORDINARY DAY",
+subtitle:"For an old friend who never runs out of laughs",
+caption:"GOOD TIMES · OLD MEMORIES",
+description:"The happy pill of our group",
+letter:`It's honestly nice having someone like you around, especially because you have this ability to make people laugh without even trying too hard.
+
+You're one of those people who bring a certain kind of happiness into a group, and I think that's something worth appreciating.
 
 Even though we've known each other for a while, I still appreciate the fact that we get to share moments, jokes, and memories. There's something special about old friendships. You already have memories to look back on, familiar humor to share, and a history that makes even the simplest interactions feel meaningful.
 
@@ -1499,8 +1091,6 @@ I think of you as the happy pill of the group because you have this way of makin
 Thank you for the laughs, for being someone I've known and continued to appreciate, and for contributing to the memories that make our group special.
 
 I hope life continues giving you reasons to laugh. But I also hope you have people around you who remind you that you don't always have to be the cheerful one. You deserve support, kindness, and happiness even on the days when you aren't feeling particularly happy yourself.
-
-I hope this friendship continues giving us more reasons to laugh, more memories to look back on, and more moments that remind us how lucky we are to have people like each other.
 
 May your Christmas be as bright as the joy you bring to the people around you.
 
@@ -1511,13 +1101,12 @@ I'm glad you're here, Vio.`
 
 {
 name:"Jam",
-theme:"jam",
-color:"#554b5d",
-ribbon:"#c4a7c5",
-flower:"Lavender",
-animal:"Black Cat",
-subtitle:"My sister by heart.",
-message:`I don't think I could ever fully explain how much you mean to me, but I hope this letter can give you at least a little idea.
+theme:"theme-jam",
+kicker:"A SISTER, NOT JUST A FRIEND",
+subtitle:"For someone I trust with the things I cannot tell everyone",
+caption:"TRUST · FAMILY BY HEART",
+description:"My sister by heart",
+letter:`I don't think I could ever fully explain how much you mean to me, but I hope this letter can give you at least a little idea.
 
 You're not just someone I consider a friend. You're someone I genuinely consider a sister. Someone I can trust with the things I don't tell everyone, someone I can share my thoughts with, and someone I feel comfortable being myself around.
 
@@ -1529,24 +1118,19 @@ I hope you know that you can trust me, too. I want to be someone you can talk to
 
 Thank you for being more than just a friend. Thank you for being my sister by heart, my trusted person, and someone I never want to take for granted.
 
-I hope we continue making memories, sharing secrets, laughing at ridiculous things, and growing together. I hope that even as life changes, we never lose the bond we've built.
+I hope this Christmas brings you all the happiness you deserve. May we continue making memories, sharing secrets, laughing at ridiculous things, and growing together.
 
-I want you to know that you have someone in your corner, too. You don't have to figure everything out alone, and you never have to pretend around me.
-
-I hope this Christmas brings you all the happiness you deserve.
-
-Thank you for being my sister in all the ways that matter.`
+Thank you for being you.`
 },
 
 {
 name:"Jilianne",
-theme:"jilianne",
-color:"#526d82",
-ribbon:"#d8e2e6",
-flower:"White Lily",
-animal:"Owl",
-subtitle:"Quiet strength and genuine reliability.",
-message:`I know you're a quiet person, and maybe you don't always express yourself through a lot of words, but I want you to know that I appreciate you so much.
+theme:"theme-jilianne",
+kicker:"QUIET STRENGTH, GENUINE KINDNESS",
+subtitle:"For someone whose reliability speaks for itself",
+caption:"STEADY · STRONG · DEPENDABLE",
+description:"Someone I know I can rely on",
+letter:`I know you're a quiet person, and maybe you don't always express yourself through a lot of words, but I want you to know that I appreciate you so much.
 
 One of the things I value most about you is that you're someone I feel I can rely on. There's a certain kind of comfort in knowing that a person is dependable. You don't always have to make a big statement or constantly remind people that you're there. Sometimes your actions and the kind of person you are already say enough.
 
@@ -1560,8 +1144,6 @@ I also hope you remember that you deserve people you can depend on, too. You sho
 
 Thank you for being someone I can count on. Thank you for your presence, your reliability, and the friendship you've given me.
 
-I hope we get to make more memories together, even if they're just simple moments that we might not think much about now but will appreciate later.
-
 I hope this Christmas gives you peace, warmth, and the happiness that you deserve.
 
 You are appreciated more than you know, Jilianne.`
@@ -1569,13 +1151,12 @@ You are appreciated more than you know, Jilianne.`
 
 {
 name:"Yohan",
-theme:"yohan",
-color:"#7142a0",
-ribbon:"#d8a8ed",
-flower:"Red Camellia",
-animal:"Deer",
-subtitle:"My best friend, my familiar person.",
-message:`Where do I even begin?
+theme:"theme-yohan",
+kicker:"THE PERSON WHO KNOWS ME BY HEART",
+subtitle:"For my best friend, my constant, and someone I treasure",
+caption:"CONNECTED · NO MATTER THE DISTANCE",
+description:"My best friend",
+letter:`Where do I even begin?
 
 I honestly think you're one of the people who knows me better than I know myself. And that's something I don't think I'll ever stop being grateful for.
 
@@ -1593,7 +1174,7 @@ I want to keep making memories with you. More conversations, more laughter, more
 
 Thank you for being my best friend. Thank you for being someone who feels familiar, someone I trust, and someone whose existence makes my life better.
 
-If I could give you one Christmas gift beyond anything wrapped in a box, it would be the knowledge that you are genuinely appreciated and that your place in my life is incredibly special.
+If I could give you one Christmas gift beyond anything wrapped in a box, it would be the knowledge that you are genuinely appreciated and that your place in my life is irreplaceable.
 
 No matter how much things change, I hope we never lose the friendship we've built.
 
@@ -1605,238 +1186,257 @@ I'm incredibly lucky to have you as my best friend.`
 ];
 
 
-/* ==================================
-   CREATE THE PRESENTS
-================================== */
+/* THEMED ARTWORK */
 
-const giftContainer=document.getElementById("gifts");
+function themeArtwork(name) {
+
+const art = {
+
+Jai:`<svg viewBox="0 0 100 100" fill="none">
+<path d="M10 65 Q25 45 50 65 Q75 85 90 60" stroke="#e75a60" stroke-width="4"/>
+<path d="M20 73 L80 73 M30 85 L70 85" stroke="#fff" stroke-width="2" opacity=".5"/>
+<path d="M30 42 L40 22 L60 22 L70 42 L62 61 L38 61 Z" stroke="#e75a60" stroke-width="3"/>
+<path d="M40 22 L50 12 L60 22" stroke="#e75a60" stroke-width="3"/>
+</svg>`,
+
+Kirkzen:`<div class="terminal">
+> INITIALIZING WORLD...<br>
+> PLAYER DETECTED<br>
+> FRIENDSHIP STATUS: <span>ACTIVE</span><br>
+> ALL SYSTEMS NORMAL_<br>
+> HAVE A NICE DAY.
+</div>`,
+
+Pearl:`<svg viewBox="0 0 100 100" fill="none">
+<path d="M22 75 L35 25 L70 12 L83 35 L68 79" stroke="#d85c70" stroke-width="3"/>
+<path d="M33 72 L65 72 L77 87 L25 87 Z" stroke="#e8c8c9" stroke-width="2"/>
+<path d="M35 25 L54 43 L70 12" stroke="#e8c8c9" stroke-width="2"/>
+<circle cx="52" cy="54" r="8" stroke="#e8c8c9" stroke-width="2"/>
+</svg>`,
+
+Gavin:`<svg viewBox="0 0 100 100" fill="none">
+<path d="M12 65 L12 35 L42 35 L42 65 Z" fill="#719e4b" stroke="#d4e5b7" stroke-width="2"/>
+<path d="M42 65 L42 35 L72 35 L72 65 Z" fill="#927a53" stroke="#d4e5b7" stroke-width="2"/>
+<path d="M27 35 L27 20 L57 20 L57 35" stroke="#d4e5b7" stroke-width="2"/>
+<path d="M57 65 L57 50 L87 50 L87 80 L57 80 Z" fill="#719e4b" stroke="#d4e5b7" stroke-width="2"/>
+</svg>`,
+
+Chloe:`<svg viewBox="0 0 100 100" fill="none">
+<path d="M24 42 L18 12 L43 30 Q55 25 68 30 L84 12 L78 55 Q74 86 50 88 Q26 85 24 42Z" fill="#bba78f" stroke="#e8d8c5" stroke-width="2"/>
+<circle cx="39" cy="49" r="3" fill="#493e35"/>
+<circle cx="63" cy="49" r="3" fill="#493e35"/>
+<path d="M46 62 L54 62 L50 67Z" fill="#876f66"/>
+<path d="M32 63 L10 58 M68 63 L90 58" stroke="#e8d8c5" stroke-width="2"/>
+</svg>`,
+
+Leal:`<svg viewBox="0 0 100 100" fill="none">
+<path d="M50 10 L50 87 M16 28 L50 47 L84 28 L84 73 L50 88 L16 73 Z" stroke="#e4b86c" stroke-width="3"/>
+<path d="M16 28 L50 47 L84 28 L50 10 Z" fill="#9b3f50" stroke="#e4b86c" stroke-width="2"/>
+<path d="M50 47 L50 88" stroke="#e4b86c" stroke-width="2"/>
+</svg>`,
+
+Vio:`<svg viewBox="0 0 100 100" fill="none">
+<circle cx="50" cy="48" r="30" stroke="#d1ae7c" stroke-width="2"/>
+<path d="M50 18 L50 78 M20 48 L80 48" stroke="#d1ae7c" stroke-width="1" opacity=".5"/>
+<path d="M38 55 Q50 70 62 55" stroke="#d1ae7c" stroke-width="3"/>
+<circle cx="40" cy="40" r="3" fill="#d1ae7c"/>
+<circle cx="60" cy="40" r="3" fill="#d1ae7c"/>
+</svg>`,
+
+Jam:`<svg viewBox="0 0 100 100" fill="none">
+<path d="M24 42 L18 12 L43 30 Q55 25 68 30 L84 12 L78 55 Q74 86 50 88 Q26 85 24 42Z" fill="#81758d" stroke="#e3d1ed" stroke-width="2"/>
+<circle cx="39" cy="49" r="3" fill="#eee0f2"/>
+<circle cx="63" cy="49" r="3" fill="#eee0f2"/>
+<path d="M46 62 L54 62 L50 67Z" fill="#d5a8bc"/>
+</svg>`,
+
+Jilianne:`<svg viewBox="0 0 100 100" fill="none">
+<path d="M50 9 L57 34 L83 25 L65 48 L86 65 L58 65 L50 91 L41 65 L14 65 L36 48 L17 25 L43 34 Z" stroke="#b7c8dc" stroke-width="2.5"/>
+<path d="M50 22 L50 77 M25 48 L75 48" stroke="#b7c8dc" stroke-width="1" opacity=".4"/>
+</svg>`,
+
+Yohan:`<svg viewBox="0 0 100 100" fill="none">
+<path d="M10 80 L10 40 L24 40 L24 80 M30 80 L30 20 L47 20 L47 80 M53 80 L53 32 L69 32 L69 80 M75 80 L75 10 L90 10 L90 80" stroke="#d88bea" stroke-width="3"/>
+<path d="M10 84 L90 84" stroke="#e4c46c" stroke-width="2"/>
+<path d="M12 12 L25 12 M75 23 L89 23" stroke="#e4c46c" stroke-width="2"/>
+</svg>`
+
+};
+
+return art[name] || "";
+}
+
+
+/* HOMEPAGE CARDS */
+
+const grid=document.getElementById("friendsGrid");
 
 friends.forEach((friend,index)=>{
 
-  const gift=document.createElement("button");
+const card=document.createElement("button");
 
-  gift.className="gift";
+card.className="friend-card";
+card.style.animationDelay=(index*.07)+"s";
 
-  gift.style.setProperty("--gift",friend.color);
-  gift.style.setProperty("--ribbon",friend.ribbon);
-  gift.style.animationDelay=(index*.08)+"s";
+card.innerHTML=`
+<div class="card-number">NO. ${String(index+1).padStart(2,"0")}</div>
+<div class="card-name">${friend.name}</div>
+<div class="card-description">${friend.description}</div>
+<div class="card-footer">OPEN YOUR LETTER →</div>
+`;
 
-  gift.setAttribute("aria-label","Open "+friend.name+"'s Christmas present");
+card.addEventListener("click",()=>openLetter(index));
 
-  gift.innerHTML=`
-    <div class="gift-box">
-      <div class="gift-ribbon-v"></div>
-      <div class="gift-ribbon-h"></div>
-      <div class="gift-bow"></div>
-    </div>
-    <div class="gift-tag">${friend.name}</div>
-    <div class="gift-hint">OPEN GIFT</div>
-  `;
-
-  gift.addEventListener("click",()=>{
-    playNote(660);
-    setTimeout(()=>openLetter(index),120);
-  });
-
-  giftContainer.appendChild(gift);
+grid.appendChild(card);
 
 });
 
 
-/* ==================================
-   OPEN INDIVIDUAL LETTER
-================================== */
+/* OPEN LETTER */
 
 function openLetter(index){
 
-  const f=friends[index];
+const friend=friends[index];
 
-  document.getElementById("home").style.display="none";
-  document.getElementById("letterPage").style.display="block";
+document.getElementById("home").style.display="none";
 
-  document.body.dataset.theme=f.theme;
+const page=document.getElementById("letterPage");
 
-  document.getElementById("friendName").textContent=f.name;
-  document.getElementById("friendSubtitle").textContent=f.subtitle;
+page.style.display="block";
+page.className=friend.theme;
 
-  document.getElementById("flowerDisplay").innerHTML=
-    flowerSVG(f.name);
+document.getElementById("pageCount").textContent=
+String(index+1).padStart(2,"0")+" / 10";
 
-  document.getElementById("friendFlower").textContent=f.flower;
-  document.getElementById("friendAnimal").textContent=f.animal;
+document.getElementById("pageKicker").textContent=friend.kicker;
+document.getElementById("pageName").textContent=friend.name;
+document.getElementById("pageSubtitle").textContent=friend.subtitle;
+document.getElementById("themeArt").innerHTML=themeArtwork(friend.name);
+document.getElementById("themeCaption").textContent=friend.caption;
+document.getElementById("greeting").textContent="Dear "+friend.name+",";
+document.getElementById("letterMessage").textContent=friend.letter;
 
-  document.getElementById("animalDisplay").innerHTML=
-    animalSVG[f.animal] || "";
+window.history.pushState({page:index},"","#"+friend.name.toLowerCase());
 
-  document.getElementById("letterContent").textContent=f.message;
+window.scrollTo({top:0,behavior:"instant"});
 
-  window.scrollTo({top:0,behavior:"smooth"});
+playSound("open");
 
 }
 
 
-/* ==================================
-   RETURN TO TREE
-================================== */
+/* BACK HOME */
 
 function goHome(){
 
-  document.getElementById("letterPage").style.display="none";
-  document.getElementById("home").style.display="block";
+document.getElementById("letterPage").style.display="none";
+document.getElementById("home").style.display="block";
 
-  document.body.dataset.theme="christmas";
+history.replaceState({},"",location.pathname);
 
-  window.scrollTo({top:0,behavior:"smooth"});
+window.scrollTo({top:0,behavior:"smooth"});
+
+playSound("back");
 
 }
 
+window.addEventListener("popstate",()=>{
+if(document.getElementById("letterPage").style.display==="block"){
+goHome();
+}
+});
 
-/* ==================================
-   FALLING SNOW
-================================== */
+
+/* SNOW EFFECT */
+
+const effects=document.getElementById("effects");
 
 function makeSnow(){
 
-  const snow=document.createElement("span");
+const snow=document.createElement("span");
 
-  snow.className="snowflake";
-  snow.textContent=Math.random()>.5?"❄":"✧";
+snow.className="snowflake";
+snow.style.left=Math.random()*100+"%";
 
-  snow.style.left=Math.random()*100+"vw";
-  snow.style.fontSize=(Math.random()*9+7)+"px";
-  snow.style.animationDuration=(Math.random()*7+6)+"s";
+const size=Math.random()*3+2;
 
-  document.body.appendChild(snow);
+snow.style.width=size+"px";
+snow.style.height=size+"px";
+snow.style.opacity=Math.random()*.5+.2;
+snow.style.animationDuration=(Math.random()*8+7)+"s";
 
-  setTimeout(()=>snow.remove(),14000);
+effects.appendChild(snow);
 
-}
-
-setInterval(makeSnow,350);
-
-
-/* ==================================
-   AUTOMATIC BACKGROUND MUSIC
-================================== */
-
-/*
-Browsers commonly block audio autoplay before a user
-interacts with the page. This attempts playback on load,
-then starts the music automatically on the first click
-if autoplay was blocked.
-*/
-
-let musicContext=null;
-let musicStarted=false;
-let musicTimer=null;
-let musicNodes=[];
-
-function startMusic(){
-
-  if(musicStarted)return;
-
-  try{
-
-    musicContext=new (window.AudioContext||window.webkitAudioContext)();
-
-    if(musicContext.state==="suspended"){
-      musicContext.resume();
-    }
-
-    musicStarted=true;
-
-    const melody=[
-      [261.63,0],
-      [329.63,0.6],
-      [392.00,1.2],
-      [329.63,1.8],
-      [293.66,2.4],
-      [349.23,3],
-      [392.00,3.6],
-      [523.25,4.2]
-    ];
-
-    function playMelody(){
-
-      if(!musicStarted)return;
-
-      const start=musicContext.currentTime;
-
-      melody.forEach(([frequency,offset])=>{
-
-        const osc=musicContext.createOscillator();
-        const gain=musicContext.createGain();
-
-        osc.type="sine";
-        osc.frequency.value=frequency;
-
-        osc.connect(gain);
-        gain.connect(musicContext.destination);
-
-        const time=start+offset;
-
-        gain.gain.setValueAtTime(0,time);
-        gain.gain.linearRampToValueAtTime(.025,time+.15);
-        gain.gain.exponentialRampToValueAtTime(.001,time+1.5);
-
-        osc.start(time);
-        osc.stop(time+1.6);
-
-      });
-
-    }
-
-    playMelody();
-
-    musicTimer=setInterval(playMelody,5200);
-
-  }catch(error){
-
-    console.log("Audio unavailable:",error);
-
-  }
+setTimeout(()=>snow.remove(),16000);
 
 }
 
-// Attempt immediately
-window.addEventListener("load",()=>{
-  startMusic();
+for(let i=0;i<30;i++){
+setTimeout(makeSnow,i*150);
+}
+
+setInterval(makeSnow,500);
+
+
+/* SOUND EFFECTS */
+
+let audioContext=null;
+let soundEnabled=false;
+
+function playSound(type){
+
+if(!soundEnabled)return;
+
+if(!audioContext){
+audioContext=new(window.AudioContext||window.webkitAudioContext)();
+}
+
+if(audioContext.state==="suspended"){
+audioContext.resume();
+}
+
+const now=audioContext.currentTime;
+
+const notes=type==="open"?[523.25,659.25,783.99]:[659.25,523.25];
+
+notes.forEach((frequency,index)=>{
+
+const oscillator=audioContext.createOscillator();
+const gain=audioContext.createGain();
+
+oscillator.type="sine";
+oscillator.frequency.value=frequency;
+
+gain.gain.setValueAtTime(.0001,now+index*.13);
+gain.gain.exponentialRampToValueAtTime(.045,now+index*.13+.03);
+gain.gain.exponentialRampToValueAtTime(.0001,now+index*.13+.35);
+
+oscillator.connect(gain);
+gain.connect(audioContext.destination);
+
+oscillator.start(now+index*.13);
+oscillator.stop(now+index*.13+.4);
+
 });
 
-// Browser autoplay fallback
-document.addEventListener("click",()=>{
-  if(!musicStarted)startMusic();
-},{once:true});
-
-
-/* LITTLE PRESENT SOUND */
-
-function playNote(frequency){
-
-  if(!musicContext)return;
-
-  try{
-
-    const osc=musicContext.createOscillator();
-    const gain=musicContext.createGain();
-
-    osc.type="sine";
-    osc.frequency.value=frequency;
-
-    osc.connect(gain);
-    gain.connect(musicContext.destination);
-
-    const now=musicContext.currentTime;
-
-    gain.gain.setValueAtTime(.05,now);
-    gain.gain.exponentialRampToValueAtTime(.001,now+.25);
-
-    osc.start(now);
-    osc.stop(now+.25);
-
-  }catch(error){}
-
 }
+
+document.getElementById("soundToggle").addEventListener("click",async()=>{
+
+soundEnabled=!soundEnabled;
+
+if(soundEnabled){
+if(!audioContext){
+audioContext=new(window.AudioContext||window.webkitAudioContext)();
+}
+await audioContext.resume();
+playSound("open");
+}
+
+document.getElementById("soundToggle").textContent=
+soundEnabled?"SOUND ON":"SOUND OFF";
+
+});
 
 </script>
 
